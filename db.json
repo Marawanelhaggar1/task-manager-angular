@@ -1,0 +1,223 @@
+{
+  "statistics": [
+    {
+      "id": "stat-001",
+      "title": "Total Tasks",
+      "icon": "📊",
+      "value": 156,
+      "change": "+12",
+      "changeLabel": "this week",
+      "changeType": "positive",
+      "color": "#1976D2"
+    },
+    {
+      "id": "stat-002",
+      "title": "Completed",
+      "icon": "✅",
+      "value": 89,
+      "change": "+8",
+      "changeLabel": "today",
+      "changeType": "positive",
+      "color": "#388E3C"
+    },
+    {
+      "id": "stat-003",
+      "title": "In Progress",
+      "icon": "🔄",
+      "value": 42,
+      "change": "0",
+      "changeLabel": "Same as yesterday",
+      "changeType": "neutral",
+      "color": "#FF6F00"
+    },
+    {
+      "id": "stat-004",
+      "title": "Overdue",
+      "icon": "⚠️",
+      "value": 25,
+      "change": "+3",
+      "changeLabel": "today",
+      "changeType": "negative",
+      "color": "#D32F2F"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Design new homepage layout",
+      "description": "Create wireframes and mockups for the new homepage redesign with modern UI elements",
+      "status": "done",
+      "priority": "high",
+      "dueDate": "2026-11-27",
+      "assignee": {
+        "id": "user-001",
+        "name": "John Doe",
+        "avatar": "JD",
+        "email": "john.doe@company.com"
+      },
+      "tags": [
+        "Design"
+      ],
+      "createdAt": "2026-11-23T09:00:00.000Z",
+      "updatedAt": "2026-11-25T15:11:41.670Z",
+      "completedAt": "2026-11-25T15:11:41.670Z"
+    },
+    {
+      "id": "task-002",
+      "title": "Update documentation",
+      "description": "Review and update API documentation for v2.0 release",
+      "status": "in_progress",
+      "priority": "medium",
+      "dueDate": "2026-11-21",
+      "assignee": {
+        "id": "user-002",
+        "name": "Sarah Smith",
+        "avatar": "SS",
+        "email": "sarah.smith@company.com"
+      },
+      "tags": [
+        "Documentation"
+      ],
+      "createdAt": "2026-11-13T09:00:00.000Z",
+      "updatedAt": "2026-11-25T15:11:45.933Z"
+    },
+    {
+      "id": "task-003",
+      "title": "Implement authentication flow",
+      "description": "Build login, logout, refresh token and session handling flows",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-11-29",
+      "assignee": {
+        "id": "user-003",
+        "name": "Mike Johnson",
+        "avatar": "MJ",
+        "email": "mike.johnson@company.com"
+      },
+      "tags": [
+        "Frontend",
+        "Security"
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z",
+      "updatedAt": "2026-11-25T10:00:00.000Z"
+    },
+    {
+      "id": "task-004",
+      "title": "Review mobile navigation",
+      "description": "Check responsive navigation behavior across common viewport sizes",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-12-02",
+      "assignee": {
+        "id": "user-004",
+        "name": "Emily Davis",
+        "avatar": "ED",
+        "email": "emily.davis@company.com"
+      },
+      "tags": [
+        "QA"
+      ],
+      "createdAt": "2026-11-21T09:00:00.000Z",
+      "updatedAt": "2026-11-26T00:25:23.840Z",
+      "completedAt": "2026-11-26T00:25:23.840Z"
+    },
+    {
+      "id": "task-005",
+      "title": "Build reusable form controls",
+      "description": "Create shared input, select and validation components for product forms",
+      "status": "in_progress",
+      "priority": "high",
+      "dueDate": "2026-11-26",
+      "assignee": {
+        "id": "user-001",
+        "name": "John Doe",
+        "avatar": "JD",
+        "email": "john.doe@company.com"
+      },
+      "tags": [
+        "Frontend"
+      ],
+      "createdAt": "2026-11-17T09:00:00.000Z",
+      "updatedAt": "2026-11-25T12:00:00.000Z"
+    },
+    {
+      "id": "task-006",
+      "title": "Integrate analytics events",
+      "description": "Connect product events to the analytics provider and verify payloads",
+      "status": "in_progress",
+      "priority": "medium",
+      "dueDate": "2026-11-30",
+      "assignee": {
+        "id": "user-002",
+        "name": "Sarah Smith",
+        "avatar": "SS",
+        "email": "sarah.smith@company.com"
+      },
+      "tags": [
+        "Analytics"
+      ],
+      "createdAt": "2026-11-19T09:00:00.000Z",
+      "updatedAt": "2026-11-24T15:00:00.000Z"
+    },
+    {
+      "id": "task-007",
+      "title": "Optimize dashboard loading",
+      "description": "Reduce initial bundle cost and improve perceived loading performance",
+      "status": "in_progress",
+      "priority": "high",
+      "dueDate": "2026-11-28",
+      "assignee": {
+        "id": "user-003",
+        "name": "Mike Johnson",
+        "avatar": "MJ",
+        "email": "mike.johnson@company.com"
+      },
+      "tags": [
+        "Performance"
+      ],
+      "createdAt": "2026-11-18T09:00:00.000Z",
+      "updatedAt": "2026-11-23T11:00:00.000Z"
+    },
+    {
+      "id": "task-008",
+      "title": "Prepare release notes",
+      "description": "Summarize customer-facing changes and known issues for the next release",
+      "status": "done",
+      "priority": "medium",
+      "dueDate": "2026-11-20",
+      "assignee": {
+        "id": "user-004",
+        "name": "Emily Davis",
+        "avatar": "ED",
+        "email": "emily.davis@company.com"
+      },
+      "tags": [
+        "Release"
+      ],
+      "createdAt": "2026-11-12T09:00:00.000Z",
+      "updatedAt": "2026-11-24T08:00:00.000Z",
+      "completedAt": "2026-11-24T08:00:00.000Z"
+    },
+    {
+      "id": "task-009",
+      "title": "Set up CI pipeline",
+      "description": "Automate linting, tests and production builds on pull requests",
+      "status": "done",
+      "priority": "low",
+      "dueDate": "2026-11-18",
+      "assignee": {
+        "id": "user-001",
+        "name": "John Doe",
+        "avatar": "JD",
+        "email": "john.doe@company.com"
+      },
+      "tags": [
+        "DevOps"
+      ],
+      "createdAt": "2026-11-10T09:00:00.000Z",
+      "updatedAt": "2026-11-21T08:00:00.000Z",
+      "completedAt": "2026-11-21T08:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

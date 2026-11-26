@@ -1,0 +1,244 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  CdkDragDrop,
+  DragDropModule,
+  moveItemInArray,
+  transferArrayItem,
+} from '@angular/cdk/drag-drop';
+import { TaskApiService } from '../../core/task-api.service';
+import { Assignee, Task, TaskPriority, TaskStatus } from '../../core/models';
+
+@Component({
+  selector: 'app-dashboard',
+  standalone: true,
+  imports: [CommonModule, DatePipe, ReactiveFormsModule, DragDropModule],
+  templateUrl: './dashboard.component.html',
+  styleUrl: './dashboard.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DashboardComponent {
+  readonly search = signal('');
+  readonly priorityFilter = signal('all');
+  readonly assigneeFilter = signal('all');
+  readonly activeView = signal('Dashboard');
+  readonly showTaskForm = signal(false);
+  readonly editingTask = signal<Task | null>(null);
+  readonly saving = signal(false);
+  readonly errorMessage = signal('');
+  readonly today = new Date();
+
+  readonly statuses: { key: TaskStatus; label: string }[] = [
+    { key: 'todo', label: 'To Do' },
+    { key: 'in_progress', label: 'In Progress' },
+    { key: 'done', label: 'Done' },
+  ];
+
+  readonly form = this.fb.nonNullable.group({
+    title: ['', [Validators.required, Validators.maxLength(90)]],
+    description: ['', [Validators.maxLength(400)]],
+    priority: ['medium' as TaskPriority, Validators.required],
+    status: ['todo' as TaskStatus, Validators.required],
+    dueDate: ['', Validators.required],
+    assigneeId: ['user-001', Validators.required],
+    tags: [''],
+  });
+
+  readonly tasks = computed(() => {
+    const source = this.api.tasksResource.value()?.tasks ?? [];
+    const query = this.search().trim().toLowerCase();
+    return source.filter((task) => {
+      const matchesQuery =
+        !query || `${task.title} ${task.description}`.toLowerCase().includes(query);
+      const matchesPriority =
+        this.priorityFilter() === 'all' || task.priority === this.priorityFilter();
+      const matchesAssignee =
+        this.assigneeFilter() === 'all' || task.assignee.id === this.assigneeFilter();
+      return matchesQuery && matchesPriority && matchesAssignee;
+    });
+  });
+
+  readonly groupedTasks = computed(() => ({
+    todo: this.tasks().filter((task) => task.status === 'todo'),
+    in_progress: this.tasks().filter((task) => task.status === 'in_progress'),
+    done: this.tasks().filter((task) => task.status === 'done'),
+  }));
+
+  readonly stats = computed(() => this.api.statisticsResource.value()?.statistics ?? []);
+  readonly loading = computed(
+    () => this.api.tasksResource.isLoading() || this.api.statisticsResource.isLoading(),
+  );
+  readonly donutGradient = computed(() => {
+    const total = Math.max(this.tasks().length, 1);
+    const a = (this.groupedTasks().todo.length / total) * 100;
+    const b = (this.groupedTasks().in_progress.length / total) * 100 + a;
+    return `conic-gradient(#1976d2 0 ${a}%, #ff9800 ${a}% ${b}%, #43a047 ${b}% 100%)`;
+  });
+  readonly prioritySummary = computed(() => {
+    const all = this.tasks();
+    const total = Math.max(all.length, 1);
+    return (
+      [
+        { key: 'high', label: 'High', count: all.filter((t) => t.priority === 'high').length },
+        {
+          key: 'medium',
+          label: 'Medium',
+          count: all.filter((t) => t.priority === 'medium').length,
+        },
+        { key: 'low', label: 'Low', count: all.filter((t) => t.priority === 'low').length },
+      ] as const
+    ).map((item) => ({ ...item, percent: (item.count / total) * 100 }));
+  });
+
+  readonly recentActivity = computed(() =>
+    [...this.tasks()]
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .slice(0, 4)
+      .map((task) => ({
+        id: task.id,
+        title: task.title,
+        actor: task.assignee.name,
+        date: task.updatedAt,
+        text: task.status === 'done' ? 'completed' : 'updated',
+      })),
+  );
+
+  constructor(
+    private readonly api: TaskApiService,
+    private readonly fb: FormBuilder,
+  ) {}
+
+  setSearch(value: string): void {
+    this.search.set(value);
+  }
+  setPriority(value: string): void {
+    this.priorityFilter.set(value);
+  }
+  setAssignee(value: string): void {
+    this.assigneeFilter.set(value);
+  }
+  setView(view: string): void {
+    this.activeView.set(view);
+  }
+
+  openCreate(): void {
+    this.editingTask.set(null);
+    this.form.reset({
+      title: '',
+      description: '',
+      priority: 'medium',
+      status: 'todo',
+      dueDate: '',
+      assigneeId: 'user-001',
+      tags: '',
+    });
+    this.errorMessage.set('');
+    this.showTaskForm.set(true);
+  }
+
+  openEdit(task: Task): void {
+    this.editingTask.set(task);
+    this.form.reset({
+      title: task.title,
+      description: task.description,
+      priority: task.priority,
+      status: task.status,
+      dueDate: task.dueDate,
+      assigneeId: task.assignee.id,
+      tags: task.tags.join(', '),
+    });
+    this.errorMessage.set('');
+    this.showTaskForm.set(true);
+  }
+
+  refresh(): void {
+    this.api.refresh();
+  }
+  assignees(): Assignee[] {
+    return this.api.assignees();
+  }
+
+  closeForm(): void {
+    this.showTaskForm.set(false);
+    this.editingTask.set(null);
+  }
+
+  async saveTask(): Promise<void> {
+    this.form.markAllAsTouched();
+    if (this.form.invalid || this.saving()) return;
+    this.saving.set(true);
+    this.errorMessage.set('');
+    try {
+      const value = this.form.getRawValue();
+      const assignee = this.api.assignees().find((person) => person.id === value.assigneeId);
+      if (!assignee) throw new Error('Please select a valid assignee.');
+      const payload = {
+        title: value.title.trim(),
+        description: value.description.trim(),
+        priority: value.priority,
+        status: value.status,
+        dueDate: value.dueDate,
+        assignee,
+        tags: value.tags
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean),
+      };
+      const current = this.editingTask();
+      if (current) await this.api.updateTask({ ...current, ...payload });
+      else await this.api.createTask(payload);
+      this.closeForm();
+    } catch {
+      this.errorMessage.set(
+        'Could not save this task. Check that the mock API is running and try again.',
+      );
+    } finally {
+      this.saving.set(false);
+    }
+  }
+
+  async deleteTask(task: Task): Promise<void> {
+    if (!window.confirm(`Delete “${task.title}”? This action cannot be undone.`)) return;
+    try {
+      await this.api.deleteTask(task.id);
+    } catch {
+      this.errorMessage.set('Could not delete the task. Please try again.');
+    }
+  }
+
+  async drop(event: CdkDragDrop<Task[]>, status: TaskStatus): Promise<void> {
+    if (event.previousContainer === event.container) {
+      moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+      return;
+    }
+    const task = event.previousContainer.data[event.previousIndex];
+    transferArrayItem(
+      event.previousContainer.data,
+      event.container.data,
+      event.previousIndex,
+      event.currentIndex,
+    );
+    await this.api.updateStatus(task, status);
+  }
+
+  async changeStatus(task: Task, status: TaskStatus): Promise<void> {
+    await this.api.updateStatus(task, status);
+  }
+
+  assigneeInitials(assignee: Assignee): string {
+    return (
+      assignee.avatar ||
+      assignee.name
+        .split(' ')
+        .map((part) => part[0])
+        .join('')
+    );
+  }
+  isOverdue(task: Task): boolean {
+    return task.status !== 'done' && new Date(`${task.dueDate}T23:59:59`) < new Date();
+  }
+  trackTask(_index: number, task: Task): string {
+    return task.id;
+  }
+}
