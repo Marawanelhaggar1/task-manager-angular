@@ -1,6 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
 import {
   CdkDragDrop,
   DragDropModule,
@@ -9,14 +14,29 @@ import {
 } from '@angular/cdk/drag-drop';
 import { TaskApiService } from '../../core/task-api.service';
 import { Assignee, Task, TaskPriority, TaskStatus } from '../../core/models';
+import { DashboardHeaderComponent } from './header/dashboard-header.component';
+import { DashboardSidenavComponent } from './sidenav/dashboard-sidenav.component';
+import { DashboardStatsComponent } from './stats/dashboard-stats.component';
+import { DashboardAnalyticsComponent } from './analytics/dashboard-analytics.component';
+import { TaskBoardComponent } from './tasks/task-board.component';
+import { TaskFormComponent } from './tasks/task-form.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, DatePipe, ReactiveFormsModule, DragDropModule],
+  imports: [
+    DragDropModule,
+    DashboardHeaderComponent,
+    DashboardSidenavComponent,
+    DashboardStatsComponent,
+    DashboardAnalyticsComponent,
+    TaskBoardComponent,
+    TaskFormComponent,
+  ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
 })
 export class DashboardComponent {
   readonly search = signal('');
@@ -66,6 +86,11 @@ export class DashboardComponent {
   }));
 
   readonly stats = computed(() => this.api.statisticsResource.value()?.statistics ?? []);
+  readonly statusCounts = computed(() => ({
+    todo: this.groupedTasks().todo.length,
+    in_progress: this.groupedTasks().in_progress.length,
+    done: this.groupedTasks().done.length,
+  }));
   readonly loading = computed(
     () => this.api.tasksResource.isLoading() || this.api.statisticsResource.isLoading(),
   );
@@ -122,13 +147,19 @@ export class DashboardComponent {
     this.activeView.set(view);
   }
 
-  openCreate(): void {
+  resetFilters(): void {
+    this.search.set('');
+    this.priorityFilter.set('all');
+    this.assigneeFilter.set('all');
+  }
+
+  openCreate(status: TaskStatus = 'todo'): void {
     this.editingTask.set(null);
     this.form.reset({
       title: '',
       description: '',
       priority: 'medium',
-      status: 'todo',
+      status,
       dueDate: '',
       assigneeId: 'user-001',
       tags: '',

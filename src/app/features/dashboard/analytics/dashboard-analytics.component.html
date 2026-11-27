@@ -1,0 +1,73 @@
+ <section class="analytics-row">
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Task Overview</h2>
+            <p>Task distribution by status</p>
+          </div>
+          <button class="select-quiet">This week⌄</button>
+        </div>
+        <div class="chart-content">
+          <div class="donut" [style.background]="donutGradient()">
+            <div>
+              <strong>{{ totalTasks() }}</strong><small>Total tasks</small>
+            </div>
+          </div>
+          <div class="legend">
+            <div>
+              <i class="dot blue"></i><span>To Do</span><strong>{{ statusCounts().todo }}</strong>
+            </div>
+            <div>
+              <i class="dot orange"></i><span>In Progress</span
+              ><strong>{{ statusCounts().in_progress }}</strong>
+            </div>
+            <div>
+              <i class="dot green"></i><span>Done</span><strong>{{ statusCounts().done }}</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="panel priority-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Tasks by Priority</h2>
+            <p>Current task breakdown</p>
+          </div>
+          <button class="more-button" aria-label="More options">•••</button>
+        </div>
+        <div class="priority-bars">
+          @for (item of priorities(); track item.key) {
+            <div class="priority-line">
+              <div>
+                <span>{{ item.label }}</span><strong>{{ item.count }}</strong>
+              </div>
+              <div class="bar-track"><i [class]="item.key" [style.width.%]="item.percent"></i></div>
+            </div>
+          }
+        </div>
+      </article>
+      <article class="panel activity-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Recent Activity</h2>
+            <p>Latest updates from your team</p>
+          </div>
+          <button class="text-link">View all</button>
+        </div>
+        <div class="activity-list">
+          @for (item of activity(); track item.id) {
+            <div class="activity-item">
+              <span class="activity-avatar">{{ item.actor.slice(0, 1) }}</span>
+              <div>
+                <p>
+                  <strong>{{ item.actor }}</strong> {{ item.text }} a task
+                </p>
+                <small>{{ item.title }}</small><time>{{ item.date | date: 'MMM d, h:mm a' }}</time>
+              </div>
+            </div>
+          } @empty {
+            <p class="empty-note">Activity will appear here as tasks are updated.</p>
+          }
+        </div>
+      </article>
+    </section>

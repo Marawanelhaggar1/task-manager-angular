@@ -1,82 +1,11 @@
 <div class="app-shell">
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Task Manager home">
-      <span class="brand-mark">▤</span><span>Task Manager</span>
-    </a>
-    <label class="global-search">
-      <span aria-hidden="true">⌕</span>
-      <input
-        type="search"
-        placeholder="Search tasks..."
-        [value]="search()"
-        (input)="setSearch($any($event.target).value)"
-        aria-label="Search tasks"
-      />
-      <kbd>⌘ K</kbd>
-    </label>
-    <div class="top-actions">
-      <button class="icon-button" aria-label="Notifications"><span>♧</span><i></i></button>
-      <button class="profile" aria-label="Signed in as John Doe">JD</button>
-    </div>
-  </header>
-
+  <app-dashboard-header [search]="search()" (searchChange)="setSearch($event)" />
   <div class="workspace">
-    <aside class="sidebar">
-      <nav aria-label="Main navigation">
-        <button
-          class="nav-item"
-          [class.active]="activeView() === 'Dashboard'"
-          (click)="setView('Dashboard')"
-        >
-          <span>▦</span>Dashboard
-        </button>
-        <button
-          class="nav-item"
-          [class.active]="activeView() === 'Tasks'"
-          (click)="setView('Tasks')"
-        >
-          <span>☑</span>Tasks
-        </button>
-        <button
-          class="nav-item"
-          [class.active]="activeView() === 'Calendar'"
-          (click)="setView('Calendar')"
-        >
-          <span>▣</span>Calendar
-        </button>
-        <button
-          class="nav-item"
-          [class.active]="activeView() === 'Analytics'"
-          (click)="setView('Analytics')"
-        >
-          <span>⌁</span>Analytics
-        </button>
-        <button class="nav-item" [class.active]="activeView() === 'Team'" (click)="setView('Team')">
-          <span>♙</span>Team
-        </button>
-        <button
-          class="nav-item"
-          [class.active]="activeView() === 'Settings'"
-          (click)="setView('Settings')"
-        >
-          <span>⚙</span>Settings
-        </button>
-      </nav>
-      <button class="new-task-button" (click)="openCreate()">＋ New Task</button>
-      <div class="sidebar-bottom">
-        <div class="help-card">
-          <span class="help-icon">?</span>
-          <div><strong>Need help?</strong><small>Visit our help center</small></div>
-          <span>›</span>
-        </div>
-        <div class="sidebar-user">
-          <span class="avatar">JD</span
-          ><span><strong>John Doe</strong><small>Administrator</small></span
-          ><span class="more">•••</span>
-        </div>
-      </div>
-    </aside>
-
+    <app-dashboard-sidenav
+      [activeView]="activeView()"
+      (viewChange)="setView($event)"
+      (createTask)="openCreate()"
+    />
     <main class="main-content">
       <div class="page-heading">
         <div>
@@ -89,310 +18,46 @@
           ><button class="primary-button" (click)="openCreate()">＋ New Task</button>
         </div>
       </div>
-
       @if (errorMessage()) {
         <div class="error-banner" role="alert">{{ errorMessage() }}</div>
       }
-
-      <section class="stats-grid" aria-label="Task statistics">
-        @for (stat of stats(); track stat.id) {
-          <article class="stat-card">
-            <div class="stat-top">
-              <span>{{ stat.title }}</span><span
-                class="stat-icon"
-                [style.color]="stat.color"
-                [style.background]="stat.color + '14'"
-                >{{ stat.icon }}</span
-              >
-            </div>
-            <div class="stat-value">{{ stat.value }}</div>
-            <div
-              class="stat-change"
-              [class.negative]="stat.changeType === 'negative'"
-              [class.neutral]="stat.changeType === 'neutral'"
-            >
-              <strong>{{ stat.change }}</strong> {{ stat.changeLabel }}
-            </div>
-          </article>
-        }
-        @if (loading() && stats().length === 0) {
-          @for (item of [1, 2, 3, 4]; track item) {
-            <div class="stat-card skeleton"><span></span><b></b><i></i></div>
-          }
-        }
-      </section>
-
-      <section class="analytics-row">
-        <article class="panel chart-panel">
-          <div class="panel-heading">
-            <div>
-              <h2>Task Overview</h2>
-              <p>Task distribution by status</p>
-            </div>
-            <button class="select-quiet">This week⌄</button>
-          </div>
-          <div class="chart-content">
-            <div class="donut" [style.background]="donutGradient()">
-              <div>
-                <strong>{{ tasks().length }}</strong><small>Total tasks</small>
-              </div>
-            </div>
-            <div class="legend">
-              <div>
-                <i class="dot blue"></i><span>To Do</span
-                ><strong>{{ groupedTasks().todo.length }}</strong>
-              </div>
-              <div>
-                <i class="dot orange"></i><span>In Progress</span
-                ><strong>{{ groupedTasks().in_progress.length }}</strong>
-              </div>
-              <div>
-                <i class="dot green"></i><span>Done</span
-                ><strong>{{ groupedTasks().done.length }}</strong>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="panel priority-panel">
-          <div class="panel-heading">
-            <div>
-              <h2>Tasks by Priority</h2>
-              <p>Current task breakdown</p>
-            </div>
-            <button class="more-button" aria-label="More options">•••</button>
-          </div>
-          <div class="priority-bars">
-            @for (priority of prioritySummary(); track priority.key) {
-              <div class="priority-line">
-                <div>
-                  <span>{{ priority.label }}</span><strong>{{ priority.count }}</strong>
-                </div>
-                <div class="bar-track">
-                  <i [class]="priority.key" [style.width.%]="priority.percent"></i>
-                </div>
-              </div>
-            }
-          </div>
-        </article>
-        <article class="panel activity-panel">
-          <div class="panel-heading">
-            <div>
-              <h2>Recent Activity</h2>
-              <p>Latest updates from your team</p>
-            </div>
-            <button class="text-link">View all</button>
-          </div>
-          <div class="activity-list">
-            @for (activity of recentActivity(); track activity.id) {
-              <div class="activity-item">
-                <span class="activity-avatar">{{ activity.actor.slice(0, 1) }}</span>
-                <div>
-                  <p>
-                    <strong>{{ activity.actor }}</strong> {{ activity.text }} a task
-                  </p>
-                  <small>{{ activity.title }}</small><time>{{
-                    activity.date | date: 'MMM d, h:mm a'
-                  }}</time>
-                </div>
-              </div>
-            } @empty {
-              <p class="empty-note">Activity will appear here as tasks are updated.</p>
-            }
-          </div>
-        </article>
-      </section>
-
-      <section class="board-section">
-        <div class="board-toolbar">
-          <div>
-            <h2>
-              My Tasks <span class="task-total">{{ tasks().length }}</span>
-            </h2>
-            <p>Manage and track your team's work</p>
-          </div>
-          <div class="filters">
-            <label class="filter-select"
-              ><span>Priority</span
-              ><select [value]="priorityFilter()" (change)="setPriority($any($event.target).value)">
-                <option value="all">All priorities</option>
-                <option value="high">High</option>
-                <option value="medium">Medium</option>
-                <option value="low">Low</option>
-              </select></label
-            >
-            <label class="filter-select"
-              ><span>Assignee</span
-              ><select [value]="assigneeFilter()" (change)="setAssignee($any($event.target).value)">
-                <option value="all">All members</option>
-                @for (person of assignees(); track person.id) {
-                  <option [value]="person.id">{{ person.name }}</option>
-                }
-              </select></label
-            >
-            <button
-              class="filter-button"
-              (click)="search.set(''); priorityFilter.set('all'); assigneeFilter.set('all')"
-            >
-              ↺ Reset
-            </button>
-          </div>
-        </div>
-
-        <div class="kanban-board">
-          @for (status of statuses; track status.key) {
-            <section class="kanban-column" [attr.aria-label]="status.label + ' tasks'">
-              <div class="column-heading">
-                <div>
-                  <span class="status-dot" [class]="status.key"></span>
-                  <h3>{{ status.label }}</h3>
-                  <span class="column-count">{{ groupedTasks()[status.key].length }}</span>
-                </div>
-                <button
-                  class="column-add"
-                  (click)="openCreate()"
-                  [attr.aria-label]="'Add task to ' + status.label"
-                >
-                  ＋
-                </button>
-              </div>
-              <div
-                class="task-list"
-                cdkDropList
-                [cdkDropListData]="groupedTasks()[status.key]"
-                [cdkDropListConnectedTo]="['todo', 'in_progress', 'done']"
-                [id]="status.key"
-                (cdkDropListDropped)="drop($event, status.key)"
-              >
-                @for (task of groupedTasks()[status.key]; track task.id) {
-                  <article class="task-card" cdkDrag>
-                    <div class="task-card-top">
-                      <span class="priority-pill" [class]="task.priority"
-                        >{{ task.priority }} priority</span
-                      ><button
-                        class="task-menu"
-                        [attr.aria-label]="'Edit ' + task.title"
-                        (click)="openEdit(task)"
-                      >
-                        •••
-                      </button>
-                    </div>
-                    <button class="task-title" (click)="openEdit(task)">{{ task.title }}</button>
-                    <p class="task-description">{{ task.description }}</p>
-                    <div class="task-tags">
-                      @for (tag of task.tags; track tag) {
-                        <span>{{ tag }}</span>
-                      }
-                    </div>
-                    <div class="task-card-footer">
-                      <div class="assignee">
-                        <span class="avatar small">{{
-                          assigneeInitials(task.assignee)
-                        }}</span><span>{{ task.assignee.name }}</span>
-                      </div>
-                      <span class="due-date" [class.overdue]="isOverdue(task)"
-                        >◷ {{ task.dueDate | date: 'MMM d' }}</span
-                      >
-                    </div>
-                    <div class="card-actions">
-                      <select
-                        [value]="task.status"
-                        (change)="changeStatus(task, $any($event.target).value)"
-                        [attr.aria-label]="'Change status for ' + task.title"
-                      >
-                        <option value="todo">To Do</option>
-                        <option value="in_progress">In Progress</option>
-                        <option value="done">Done</option>
-                      </select>
-                      <button (click)="deleteTask(task)" [attr.aria-label]="'Delete ' + task.title">
-                        Delete
-                      </button>
-                    </div>
-                    <span class="drag-handle" aria-hidden="true">⠿</span>
-                  </article>
-                } @empty {
-                  <div class="empty-column">No tasks here yet.</div>
-                }
-              </div>
-            </section>
-          }
-        </div>
-      </section>
+      <app-dashboard-stats [stats]="stats()" [loading]="loading()" />
+      <app-dashboard-analytics
+        [totalTasks]="tasks().length"
+        [statusCounts]="statusCounts()"
+        [donutGradient]="donutGradient()"
+        [priorities]="prioritySummary()"
+        [activity]="recentActivity()"
+      />
+      <app-task-board
+        [total]="tasks().length"
+        [priority]="priorityFilter()"
+        [assignee]="assigneeFilter()"
+        [assignees]="assignees()"
+        [tasksByStatus]="groupedTasks()"
+        (createTask)="openCreate($event)"
+        (editTask)="openEdit($event)"
+        (deleteTask)="deleteTask($event)"
+        (statusChange)="changeStatus($event.task, $event.status)"
+        (priorityChange)="setPriority($event)"
+        (assigneeChange)="setAssignee($event)"
+        (resetFilters)="resetFilters()"
+        (taskDrop)="drop($event.event, $event.status)"
+      />
       <footer class="page-footer">
         <span>© 2026 Task Manager</span><span>Made for focused teamwork <b>✦</b></span>
       </footer>
     </main>
   </div>
-
   @if (showTaskForm()) {
-    <div class="modal-backdrop" (click)="closeForm()" (keydown.escape)="closeForm()">
-      <section
-        class="task-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="task-modal-title"
-        (click)="$event.stopPropagation()"
-      >
-        <div class="modal-heading">
-          <div>
-            <p class="eyebrow">TASK DETAILS</p>
-            <h2 id="task-modal-title">{{ editingTask() ? 'Edit task' : 'Create a task' }}</h2>
-          </div>
-          <button class="modal-close" (click)="closeForm()" aria-label="Close dialog">×</button>
-        </div>
-        <form [formGroup]="form" (ngSubmit)="saveTask()">
-          <label class="form-field"
-            >Task title<input formControlName="title" placeholder="e.g. Prepare launch checklist"
-          /></label>
-          @if (form.controls.title.touched && form.controls.title.invalid) {
-            <small class="field-error">A title is required (maximum 90 characters).</small>
-          }
-          <label class="form-field"
-            >Description<textarea
-              formControlName="description"
-              rows="3"
-              placeholder="Add some details..."
-            ></textarea>
-          </label>
-          <div class="form-grid">
-            <label class="form-field"
-              >Priority<select formControlName="priority">
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-              </select></label
-            >
-            <label class="form-field"
-              >Status<select formControlName="status">
-                <option value="todo">To Do</option>
-                <option value="in_progress">In Progress</option>
-                <option value="done">Done</option>
-              </select></label
-            >
-            <label class="form-field"
-              >Due date<input type="date" formControlName="dueDate"
-            /></label>
-            <label class="form-field"
-              >Assignee<select formControlName="assigneeId">
-                @for (person of assignees(); track person.id) {
-                  <option [value]="person.id">{{ person.name }}</option>
-                }
-              </select></label
-            >
-          </div>
-          <label class="form-field"
-            >Tags <input formControlName="tags" placeholder="Design, Frontend, Review"
-          /></label>
-          @if (errorMessage()) {
-            <p class="field-error" role="alert">{{ errorMessage() }}</p>
-          }
-          <div class="modal-actions">
-            <button type="button" class="secondary-button" (click)="closeForm()">Cancel</button
-            ><button type="submit" class="primary-button" [disabled]="saving()">
-              {{ saving() ? 'Saving…' : editingTask() ? 'Save changes' : 'Create task' }}
-            </button>
-          </div>
-        </form>
-      </section>
-    </div>
+    <app-task-form
+      [form]="form"
+      [editingTask]="editingTask()"
+      [assignees]="assignees()"
+      [errorMessage]="errorMessage()"
+      [saving]="saving()"
+      (close)="closeForm()"
+      (save)="saveTask()"
+    />
   }
 </div>
