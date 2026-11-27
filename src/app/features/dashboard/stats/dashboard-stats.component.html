@@ -1,27 +1,27 @@
- <section class="stats-grid" aria-label="Task statistics">
-      @for (stat of stats(); track stat.id) {
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>{{ stat.title }}</span><span
-              class="stat-icon"
-              [style.color]="stat.color"
-              [style.background]="stat.color + '14'"
-              >{{ stat.icon }}</span
-            >
-          </div>
-          <div class="stat-value">{{ stat.value }}</div>
-          <div
-            class="stat-change"
-            [class.negative]="stat.changeType === 'negative'"
-            [class.neutral]="stat.changeType === 'neutral'"
-          >
-            <strong>{{ stat.change }}</strong> {{ stat.changeLabel }}
-          </div>
-        </article>
-      }
-      @if (loading() && stats().length === 0) {
-        @for (item of [1, 2, 3, 4]; track item) {
-          <div class="stat-card skeleton"><span></span><b></b><i></i></div>
-        }
-      }
-    </section>
+<section class="stats-grid" aria-label="Task statistics">
+  @for (stat of stats(); track stat.id) {
+    <article class="stat-card">
+      <div class="stat-top">
+        <span>{{ stat.title }}</span><span
+          class="stat-icon"
+          [style.color]="stat.color"
+          [style.background]="stat.color + '14'"
+          >{{ stat.icon }}</span
+        >
+      </div>
+      <div class="stat-value">{{ stat.value }}</div>
+      <div
+        class="stat-change"
+        [class.negative]="stat.changeType === 'negative'"
+        [class.neutral]="stat.changeType === 'neutral'"
+      >
+        <strong>{{ stat.change }}</strong> {{ stat.changeLabel }}
+      </div>
+    </article>
+  }
+  @if (loading() && stats().length === 0) {
+    @for (item of [1, 2, 3, 4]; track item) {
+      <div class="stat-card skeleton"><span></span><b></b><i></i></div>
+    }
+  }
+</section>

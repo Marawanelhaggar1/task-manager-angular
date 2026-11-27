@@ -1,5 +1,8 @@
 <div class="app-shell">
-  <app-dashboard-header [search]="search()" (searchChange)="setSearch($event)" />
+  <app-dashboard-header
+    [search]="search()"
+    (searchChange)="setSearch($event)"
+  />
   <div class="workspace">
     <app-dashboard-sidenav
       [activeView]="activeView()"
@@ -11,15 +14,22 @@
         <div>
           <p class="eyebrow">WORKSPACE / OVERVIEW</p>
           <h1>Dashboard</h1>
-          <p class="subheading">Here's what's happening with your projects today.</p>
+          <p class="subheading">
+            Here's what's happening with your projects today.
+          </p>
         </div>
         <div class="heading-actions">
-          <button class="secondary-button" (click)="refresh()">↻ <span>Refresh</span></button
-          ><button class="primary-button" (click)="openCreate()">＋ New Task</button>
+          <button class="secondary-button" (click)="refresh()">
+            ↻ <span>Refresh</span></button
+          ><button class="primary-button" (click)="openCreate()">
+            ＋ New Task
+          </button>
         </div>
       </div>
-      @if (errorMessage()) {
-        <div class="error-banner" role="alert">{{ errorMessage() }}</div>
+      @if (errorMessage() || loadErrorMessage()) {
+        <div class="error-banner" role="alert">
+          {{ errorMessage() || loadErrorMessage() }}
+        </div>
       }
       <app-dashboard-stats [stats]="stats()" [loading]="loading()" />
       <app-dashboard-analytics
@@ -33,6 +43,7 @@
         [total]="tasks().length"
         [priority]="priorityFilter()"
         [assignee]="assigneeFilter()"
+        [status]="statusFilter()"
         [assignees]="assignees()"
         [tasksByStatus]="groupedTasks()"
         (createTask)="openCreate($event)"
@@ -41,11 +52,13 @@
         (statusChange)="changeStatus($event.task, $event.status)"
         (priorityChange)="setPriority($event)"
         (assigneeChange)="setAssignee($event)"
+        (statusChangeFilter)="setStatus($event)"
         (resetFilters)="resetFilters()"
         (taskDrop)="drop($event.event, $event.status)"
       />
       <footer class="page-footer">
-        <span>© 2026 Task Manager</span><span>Made for focused teamwork <b>✦</b></span>
+        <span>© 2026 Task Manager</span
+        ><span>Made for focused teamwork <b>✦</b></span>
       </footer>
     </main>
   </div>

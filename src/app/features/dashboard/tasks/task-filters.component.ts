@@ -1,39 +1,28 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { Assignee } from '../../../core/models';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+} from "@angular/core";
+import { Assignee, TaskPriority, TaskStatus } from "../../../core/models";
+
+type PriorityFilter = TaskPriority | "all";
+type StatusFilter = TaskStatus | "all";
 
 @Component({
-  selector: 'app-task-filters',
+  selector: "app-task-filters",
   standalone: true,
-  template: `
-    <div class="filters">
-      <label class="filter-select"
-        ><span>Priority</span
-        ><select [value]="priority()" (change)="priorityChange.emit($any($event.target).value)">
-          <option value="all">All priorities</option>
-          <option value="high">High</option>
-          <option value="medium">Medium</option>
-          <option value="low">Low</option>
-        </select></label
-      >
-      <label class="filter-select"
-        ><span>Assignee</span
-        ><select [value]="assignee()" (change)="assigneeChange.emit($any($event.target).value)">
-          <option value="all">All members</option>
-          @for (person of assignees(); track person.id) {
-            <option [value]="person.id">{{ person.name }}</option>
-          }
-        </select></label
-      >
-      <button class="filter-button" (click)="reset.emit()">↺ Reset</button>
-    </div>
-  `,
+  templateUrl: "./task-filters.component.html",
+  styleUrl: "./task-filters.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskFiltersComponent {
-  readonly priority = input('all');
-  readonly assignee = input('all');
+  readonly priority = input<PriorityFilter>("all");
+  readonly assignee = input("all");
+  readonly status = input<StatusFilter>("all");
   readonly assignees = input<Assignee[]>([]);
-  readonly priorityChange = output<string>();
+  readonly priorityChange = output<PriorityFilter>();
   readonly assigneeChange = output<string>();
+  readonly statusChange = output<StatusFilter>();
   readonly reset = output<void>();
 }

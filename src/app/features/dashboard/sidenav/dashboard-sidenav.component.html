@@ -1,26 +1,28 @@
- <aside class="sidebar">
-      <nav aria-label="Main navigation">
-        @for (item of items; track item.label) {
-          <button
-            class="nav-item"
-            [class.active]="activeView() === item.label"
-            (click)="viewChange.emit(item.label)"
-          >
-            <span>{{ item.icon }}</span>{{ item.label }}
-          </button>
-        }
-      </nav>
-      <button class="new-task-button" (click)="createTask.emit()">＋ New Task</button>
-      <div class="sidebar-bottom">
-        <div class="help-card">
-          <span class="help-icon">?</span>
-          <div><strong>Need help?</strong><small>Visit our help center</small></div>
-          <span>›</span>
-        </div>
-        <div class="sidebar-user">
-          <span class="avatar">JD</span
-          ><span><strong>John Doe</strong><small>Administrator</small></span
-          ><span class="more">•••</span>
-        </div>
-      </div>
-    </aside>
+<aside class="sidebar">
+  <nav aria-label="Main navigation">
+    @for (item of items; track item.label) {
+      <button
+        class="nav-item"
+        [class.active]="activeView() === item.label"
+        (click)="viewChange.emit(item.label)"
+      >
+        <span>{{ item.icon }}</span>{{ item.label }}
+      </button>
+    }
+  </nav>
+  <button class="new-task-button" (click)="createTask.emit()">
+    ＋ New Task
+  </button>
+  <div class="sidebar-bottom">
+    <div class="help-card">
+      <span class="help-icon">?</span>
+      <div><strong>Need help?</strong><small>Visit our help center</small></div>
+      <span>›</span>
+    </div>
+    <div class="sidebar-user">
+      <span class="avatar">JD</span
+      ><span><strong>John Doe</strong><small>Administrator</small></span
+      ><span class="more">•••</span>
+    </div>
+  </div>
+</aside>

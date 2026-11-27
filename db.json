@@ -46,7 +46,7 @@
       "id": "task-001",
       "title": "Design new homepage layout",
       "description": "Create wireframes and mockups for the new homepage redesign with modern UI elements",
-      "status": "done",
+      "status": "todo",
       "priority": "high",
       "dueDate": "2026-11-27",
       "assignee": {
@@ -59,8 +59,9 @@
         "Design"
       ],
       "createdAt": "2026-11-23T09:00:00.000Z",
-      "updatedAt": "2026-11-25T15:11:41.670Z",
-      "completedAt": "2026-11-25T15:11:41.670Z"
+      "updatedAt": "2026-11-27T17:42:16.166Z",
+      "completedAt": "2026-11-25T15:11:41.670Z",
+      "order": 0
     },
     {
       "id": "task-002",
@@ -79,7 +80,8 @@
         "Documentation"
       ],
       "createdAt": "2026-11-13T09:00:00.000Z",
-      "updatedAt": "2026-11-25T15:11:45.933Z"
+      "updatedAt": "2026-11-27T17:42:09.390Z",
+      "order": 0
     },
     {
       "id": "task-003",
@@ -99,7 +101,8 @@
         "Security"
       ],
       "createdAt": "2026-11-20T09:00:00.000Z",
-      "updatedAt": "2026-11-25T10:00:00.000Z"
+      "updatedAt": "2026-11-25T10:00:00.000Z",
+      "order": 1
     },
     {
       "id": "task-004",
@@ -125,7 +128,7 @@
       "id": "task-005",
       "title": "Build reusable form controls",
       "description": "Create shared input, select and validation components for product forms",
-      "status": "in_progress",
+      "status": "todo",
       "priority": "high",
       "dueDate": "2026-11-26",
       "assignee": {
@@ -138,7 +141,8 @@
         "Frontend"
       ],
       "createdAt": "2026-11-17T09:00:00.000Z",
-      "updatedAt": "2026-11-25T12:00:00.000Z"
+      "updatedAt": "2026-11-27T17:40:24.538Z",
+      "order": 2
     },
     {
       "id": "task-006",
@@ -157,13 +161,14 @@
         "Analytics"
       ],
       "createdAt": "2026-11-19T09:00:00.000Z",
-      "updatedAt": "2026-11-24T15:00:00.000Z"
+      "updatedAt": "2026-11-24T15:00:00.000Z",
+      "order": 1
     },
     {
       "id": "task-007",
       "title": "Optimize dashboard loading",
       "description": "Reduce initial bundle cost and improve perceived loading performance",
-      "status": "in_progress",
+      "status": "todo",
       "priority": "high",
       "dueDate": "2026-11-28",
       "assignee": {
@@ -176,13 +181,14 @@
         "Performance"
       ],
       "createdAt": "2026-11-18T09:00:00.000Z",
-      "updatedAt": "2026-11-23T11:00:00.000Z"
+      "updatedAt": "2026-11-27T17:42:14.744Z",
+      "order": 3
     },
     {
       "id": "task-008",
       "title": "Prepare release notes",
       "description": "Summarize customer-facing changes and known issues for the next release",
-      "status": "done",
+      "status": "in_progress",
       "priority": "medium",
       "dueDate": "2026-11-20",
       "assignee": {
@@ -195,8 +201,9 @@
         "Release"
       ],
       "createdAt": "2026-11-12T09:00:00.000Z",
-      "updatedAt": "2026-11-24T08:00:00.000Z",
-      "completedAt": "2026-11-24T08:00:00.000Z"
+      "updatedAt": "2026-11-27T17:42:18.599Z",
+      "completedAt": "2026-11-24T08:00:00.000Z",
+      "order": 2
     },
     {
       "id": "task-009",

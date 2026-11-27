@@ -1,4 +1,32 @@
-@import '@angular/material/prebuilt-themes/azure-blue.css';
-html,body { min-height:100%; margin:0; font-family:'Inter',Arial,sans-serif; background:#f5f7fa; }
-button,input,textarea,select { font-family:inherit; }
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid #90caf9; outline-offset:2px; }
+@import "@angular/material/prebuilt-themes/azure-blue.css";
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background: #f5f7fa;
+}
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #90caf9;
+  outline-offset: 2px;
+}

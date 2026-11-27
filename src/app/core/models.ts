@@ -1,6 +1,6 @@
-export type TaskStatus = 'todo' | 'in_progress' | 'done';
-export type TaskPriority = 'high' | 'medium' | 'low';
-export type ChangeType = 'positive' | 'negative' | 'neutral';
+export type TaskStatus = "todo" | "in_progress" | "done";
+export type TaskPriority = "high" | "medium" | "low";
+export type ChangeType = "positive" | "negative" | "neutral";
 
 export interface Statistic {
   id: string;
@@ -38,6 +38,8 @@ export interface Task {
   tags: string[];
   createdAt: string;
   updatedAt: string;
+  /** Position within the task's status column. */
+  order?: number;
 }
 
 export interface TasksResponse {
@@ -50,5 +52,5 @@ export interface ActivityItem {
   message: string;
   actor: string;
   timestamp: string;
-  tone: 'blue' | 'green' | 'orange';
+  tone: "blue" | "green" | "orange";
 }

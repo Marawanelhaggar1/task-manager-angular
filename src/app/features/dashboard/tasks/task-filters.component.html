@@ -1,0 +1,39 @@
+<div class="filters">
+  <label class="filter-select"
+    ><span>Status</span
+    ><select
+      [value]="status()"
+      (change)="statusChange.emit($any($event.target).value)"
+    >
+      <option value="all">All statuses</option>
+      <option value="todo">To Do</option>
+      <option value="in_progress">In Progress</option>
+      <option value="done">Done</option>
+    </select></label
+  >
+  <label class="filter-select"
+    ><span>Priority</span
+    ><select
+      [value]="priority()"
+      (change)="priorityChange.emit($any($event.target).value)"
+    >
+      <option value="all">All priorities</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select></label
+  >
+  <label class="filter-select"
+    ><span>Assignee</span
+    ><select
+      [value]="assignee()"
+      (change)="assigneeChange.emit($any($event.target).value)"
+    >
+      <option value="all">All members</option>
+      @for (person of assignees(); track person.id) {
+        <option [value]="person.id">{{ person.name }}</option>
+      }
+    </select></label
+  >
+  <button class="filter-button" (click)="reset.emit()">↺ Reset</button>
+</div>

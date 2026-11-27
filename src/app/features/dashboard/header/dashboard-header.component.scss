@@ -1,0 +1,128 @@
+:host {
+  display: block;
+}
+.topbar {
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 28px;
+  background: #fff;
+  box-shadow: 0 2px 8px #1f29370c;
+}
+.brand {
+  display: flex;
+  min-width: 220px;
+  align-items: center;
+  gap: 10px;
+  color: #1976d2;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 700;
+}
+.brand-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  background: #1976d2;
+  color: #fff;
+  font-size: 20px;
+}
+.global-search {
+  display: flex;
+  width: min(400px, 42vw);
+  height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid #e1e5eb;
+  border-radius: 6px;
+  color: #8993a2;
+}
+.global-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #273244;
+  font: inherit;
+  font-size: 12px;
+}
+kbd {
+  padding: 2px 5px;
+  border: 1px solid #e5e8ed;
+  border-radius: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.icon-button,
+.profile {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.icon-button {
+  position: relative;
+  color: #677385;
+  font-size: 22px;
+}
+.icon-button i {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef5350;
+}
+.profile {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #1976d2;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .topbar {
+    gap: 12px;
+    padding: 0 14px;
+  }
+  .global-search {
+    width: auto;
+    flex: 1;
+  }
+  .global-search kbd {
+    display: none;
+  }
+  .brand {
+    min-width: auto;
+  }
+  .brand > span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .profile {
+    width: 34px;
+    height: 34px;
+  }
+  .icon-button {
+    display: none;
+  }
+}

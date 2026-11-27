@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { DatePipe } from "@angular/common";
 
 export interface PrioritySummary {
   key: string;
@@ -16,16 +16,20 @@ export interface RecentActivity {
 }
 
 @Component({
-  selector: 'app-dashboard-analytics',
+  selector: "app-dashboard-analytics",
   standalone: true,
   imports: [DatePipe],
-  templateUrl: './dashboard-analytics.component.html',
-  
+  templateUrl: "./dashboard-analytics.component.html",
+  styleUrl: "./dashboard-analytics.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardAnalyticsComponent {
   readonly totalTasks = input(0);
-  readonly statusCounts = input.required<{ todo: number; in_progress: number; done: number }>();
+  readonly statusCounts = input.required<{
+    todo: number;
+    in_progress: number;
+    done: number;
+  }>();
   readonly donutGradient = input.required<string>();
   readonly priorities = input<PrioritySummary[]>([]);
   readonly activity = input<RecentActivity[]>([]);

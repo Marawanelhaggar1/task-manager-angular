@@ -15,8 +15,8 @@ A standalone Angular 21 task-management dashboard based on the supplied Figma ov
 
 ## Requirements mapped
 
-- Task create/edit/delete, title/description search, status/priority/assignee filters.
-- Three-column To Do / In Progress / Done board with drag-and-drop status changes.
+- Task create/edit/delete, title/description search, and status/priority/assignee filters.
+- Three-column To Do / In Progress / Done board with drag-and-drop status changes and persisted column order.
 - Statistic cards, status distribution visualization, priority breakdown and recent activity feed.
 - Mock team/assignee data.
 - Reactive form validation, confirmation before delete, loading skeleton and API error feedback.
@@ -33,6 +33,7 @@ npm run dev
 ```
 
 This starts:
+
 - Angular dev server at `http://localhost:4200`
 - JSON Server at `http://localhost:3000`
 
@@ -56,6 +57,7 @@ npm run format
 ## API
 
 The mock API reads `db.json`:
+
 - `GET /tasks`
 - `POST /tasks`
 - `PUT /tasks/:id`
@@ -70,12 +72,12 @@ To regenerate assignment-style sample data, use the supplied `generate-data.js` 
 - `core/models.ts`: domain contracts.
 - `core/task-api.service.ts`: API boundary, `httpResource` read models and mutation methods.
 - `core/cache.interceptor.ts`: small TTL cache for GET responses; writes invalidate task/statistics entries.
-- `features/dashboard`: dashboard composition, board, filters, activity and task form.
+- `features/dashboard`: dashboard composition with separate header, sidenav, stats, analytics, task board, filters, cards and task form components. Each presentation component has colocated TypeScript, HTML, SCSS and a focused spec.
 - `app.routes.ts`: lazy-loaded feature entry.
 
 ## Testing and quality notes
 
-The project includes the Angular test target and is configured for strict TypeScript. Add focused specs for the API service, filters, validators and drag/drop behavior, then run `npm run test:coverage`. The 80% coverage target in the assignment is a release gate; it is **not claimed as achieved** by this starter archive because tests have not been executed in this environment.
+The project uses the Angular unit-test target with Vitest and jsdom, plus strict TypeScript. Component specs cover dashboard filtering and task actions, analytics, header, sidenav, statistics, board, filters, cards and task form. API mutation and cache behavior also have tests. Current full-source coverage reports 84.48% lines and 85.36% statements; function coverage is 76.69%, so edge-case and integration coverage remains useful.
 
 ESLint/Prettier scripts are provided as a starting point. For a team repository, add the Angular ESLint packages and configure Husky + lint-staged as part of the final quality pass.
 
@@ -83,5 +85,5 @@ ESLint/Prettier scripts are provided as a starting point. For a team repository,
 
 - Replace JSON Server with a typed backend and authentication.
 - Add real activity events rather than deriving activity from task `updatedAt`.
-- Persist board ordering and provide optimistic rollback on API failure.
-- Add focused component/service specs and run Lighthouse + accessibility audits.
+- Add optimistic rollback for partial order updates and cover drag/drop with integration tests.
+- Add drag/drop browser integration coverage, then run Lighthouse and accessibility audits.

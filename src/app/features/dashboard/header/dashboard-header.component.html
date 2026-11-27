@@ -1,19 +1,20 @@
- <header class="topbar">
-      <a class="brand" href="/" aria-label="Task Manager home"
-        ><span class="brand-mark">◈</span><span>Task Manager</span></a
-      >
-      <label class="global-search"
-        ><span aria-hidden="true">⌕</span
-        ><input
-          type="search"
-          placeholder="Search tasks..."
-          [value]="search()"
-          (input)="searchChange.emit($any($event.target).value)"
-          aria-label="Search tasks"
-        /><kbd>⌘ K</kbd></label
-      >
-      <div class="top-actions">
-        <button class="icon-button" aria-label="Notifications"><span>♧</span><i></i></button
-        ><button class="profile" aria-label="Signed in as John Doe">JD</button>
-      </div>
-    </header>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Task Manager home"
+    ><span class="brand-mark">◈</span><span>Task Manager</span></a
+  >
+  <label class="global-search"
+    ><span aria-hidden="true">⌕</span
+    ><input
+      type="search"
+      placeholder="Search tasks..."
+      [value]="search()"
+      (input)="searchChange.emit($any($event.target).value)"
+      aria-label="Search tasks"
+    /><kbd>⌘ K</kbd></label
+  >
+  <div class="top-actions">
+    <button class="icon-button" aria-label="Notifications">
+      <span>♧</span><i></i></button
+    ><button class="profile" aria-label="Signed in as John Doe">JD</button>
+  </div>
+</header>

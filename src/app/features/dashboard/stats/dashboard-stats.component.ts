@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Statistic } from '../../../core/models';
+import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { Statistic } from "../../../core/models";
 
 @Component({
-  selector: 'app-dashboard-stats',
+  selector: "app-dashboard-stats",
   standalone: true,
-  templateUrl: './dashboard-stats.component.html',
+  templateUrl: "./dashboard-stats.component.html",
+  styleUrl: "./dashboard-stats.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardStatsComponent {

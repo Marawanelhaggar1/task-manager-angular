@@ -1,0 +1,134 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.board-section {
+  margin-top: 2px;
+}
+.board-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.board-toolbar h2 {
+  margin: 0;
+  color: #273244;
+  font-size: 16px;
+  font-weight: 650;
+}
+.board-toolbar p {
+  margin: 5px 0 0;
+  color: #9aa3af;
+  font-size: 10px;
+}
+.task-total,
+.column-count {
+  display: inline-grid;
+  min-width: 22px;
+  height: 20px;
+  place-items: center;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #eef1f5;
+  color: #687486;
+  font-size: 10px;
+  vertical-align: middle;
+}
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.kanban-column {
+  min-width: 0;
+  min-height: 250px;
+  padding: 14px;
+  border: 1px solid #e9edf2;
+  border-radius: 8px;
+  background: #f8f9fb;
+}
+.column-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e9edf2;
+}
+.column-heading > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.column-heading h3 {
+  margin: 0;
+  color: #465164;
+  font-size: 12px;
+  font-weight: 650;
+}
+.column-count {
+  min-width: 19px;
+  height: 18px;
+  margin: 0;
+  font-size: 9px;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.status-dot.todo {
+  background: #1976d2;
+}
+.status-dot.in_progress {
+  background: #ff9800;
+}
+.status-dot.done {
+  background: #43a047;
+}
+.column-add {
+  border: 0;
+  background: transparent;
+  color: #8490a0;
+  font-size: 17px;
+  cursor: pointer;
+}
+.task-list {
+  display: grid;
+  min-height: 120px;
+  gap: 11px;
+  padding-top: 12px;
+}
+.empty-column {
+  padding: 22px 8px;
+  color: #a0a8b3;
+  text-align: center;
+  font-size: 10px;
+}
+@media (max-width: 980px) {
+  .kanban-board {
+    gap: 10px;
+  }
+  .kanban-column {
+    padding: 10px;
+  }
+}
+@media (max-width: 700px) {
+  .board-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+  .kanban-column {
+    min-height: 150px;
+  }
+  .task-list {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+}
