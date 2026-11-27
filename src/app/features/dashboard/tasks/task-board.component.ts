@@ -12,13 +12,16 @@ import { TaskFiltersComponent } from "./task-filters.component";
 @Component({
   selector: "app-task-board",
   standalone: true,
-  imports: [DragDropModule, TaskCardComponent, TaskFiltersComponent],
+  imports: [
+    DragDropModule,
+    TaskCardComponent,
+    TaskFiltersComponent,
+  ],
   templateUrl: "./task-board.component.html",
   styleUrl: "./task-board.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskBoardComponent {
-  readonly total = input(0);
   readonly priority = input<TaskPriority | "all">("all");
   readonly assignee = input("all");
   readonly status = input<TaskStatus | "all">("all");

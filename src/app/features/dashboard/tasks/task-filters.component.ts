@@ -25,4 +25,11 @@ export class TaskFiltersComponent {
   readonly assigneeChange = output<string>();
   readonly statusChange = output<StatusFilter>();
   readonly reset = output<void>();
+  readonly createTask = output<void>();
+  readonly statuses: { value: StatusFilter; label: string }[] = [
+    { value: "all", label: "All" },
+    { value: "todo", label: "To Do" },
+    { value: "in_progress", label: "In Progress" },
+    { value: "done", label: "Done" },
+  ];
 }

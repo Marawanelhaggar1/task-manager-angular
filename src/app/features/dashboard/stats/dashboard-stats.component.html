@@ -2,12 +2,12 @@
   @for (stat of stats(); track stat.id) {
     <article class="stat-card">
       <div class="stat-top">
-        <span>{{ stat.title }}</span><span
+        <span
           class="stat-icon"
           [style.color]="stat.color"
           [style.background]="stat.color + '14'"
           >{{ stat.icon }}</span
-        >
+        ><span>{{ stat.title }}</span>
       </div>
       <div class="stat-value">{{ stat.value }}</div>
       <div

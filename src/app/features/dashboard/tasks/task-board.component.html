@@ -1,22 +1,15 @@
 <section class="board-section">
-  <div class="board-toolbar">
-    <div>
-      <h2>
-        My Tasks <span class="task-total">{{ total() }}</span>
-      </h2>
-      <p>Manage and track your team's work</p>
-    </div>
-    <app-task-filters
-      [priority]="priority()"
-      [assignee]="assignee()"
-      [assignees]="assignees()"
-      [status]="status()"
-      (statusChange)="statusChangeFilter.emit($event)"
-      (priorityChange)="priorityChange.emit($event)"
-      (assigneeChange)="assigneeChange.emit($event)"
-      (reset)="resetFilters.emit()"
-    />
-  </div>
+  <app-task-filters
+    [priority]="priority()"
+    [assignee]="assignee()"
+    [assignees]="assignees()"
+    [status]="status()"
+    (statusChange)="statusChangeFilter.emit($event)"
+    (priorityChange)="priorityChange.emit($event)"
+    (assigneeChange)="assigneeChange.emit($event)"
+    (reset)="resetFilters.emit()"
+    (createTask)="createTask.emit('todo')"
+  />
   <div class="kanban-board">
     @for (status of statuses; track status.key) {
       <section
@@ -27,9 +20,9 @@
           <div>
             <span class="status-dot" [class]="status.key"></span>
             <h3>{{ status.label }}</h3>
-            <span class="column-count">{{
-              tasksByStatus()[status.key].length
-            }}</span>
+            <span class="column-count">
+              {{ tasksByStatus()[status.key].length }}
+            </span>
           </div>
           <button
             class="column-add"

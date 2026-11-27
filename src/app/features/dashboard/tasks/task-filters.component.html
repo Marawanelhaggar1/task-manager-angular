@@ -1,39 +1,52 @@
 <div class="filters">
-  <label class="filter-select"
-    ><span>Status</span
-    ><select
-      [value]="status()"
-      (change)="statusChange.emit($any($event.target).value)"
+  <div class="status-tabs" role="group" aria-label="Filter tasks by status">
+    @for (item of statuses; track item.value) {
+      <button
+        class="status-tab"
+        [class.active]="status() === item.value"
+        [attr.aria-pressed]="status() === item.value"
+        (click)="statusChange.emit(item.value)"
+      >
+        {{ item.label }}
+      </button>
+    }
+  </div>
+  <div class="filter-actions">
+    <label class="filter-select">
+      <span class="visually-hidden">Priority</span>
+      <select
+        [value]="priority()"
+        (change)="priorityChange.emit($any($event.target).value)"
+        aria-label="Filter by priority"
+      >
+        <option value="all">Priority</option>
+        <option value="high">High priority</option>
+        <option value="medium">Medium priority</option>
+        <option value="low">Low priority</option>
+      </select>
+    </label>
+    <label class="filter-select assignee-filter">
+      <span class="visually-hidden">Assignee</span>
+      <select
+        [value]="assignee()"
+        (change)="assigneeChange.emit($any($event.target).value)"
+        aria-label="Filter by assignee"
+      >
+        <option value="all">Assignee</option>
+        @for (person of assignees(); track person.id) {
+          <option [value]="person.id">{{ person.name }}</option>
+        }
+      </select>
+    </label>
+    <button
+      class="reset-button"
+      aria-label="Reset filters"
+      (click)="reset.emit()"
     >
-      <option value="all">All statuses</option>
-      <option value="todo">To Do</option>
-      <option value="in_progress">In Progress</option>
-      <option value="done">Done</option>
-    </select></label
-  >
-  <label class="filter-select"
-    ><span>Priority</span
-    ><select
-      [value]="priority()"
-      (change)="priorityChange.emit($any($event.target).value)"
-    >
-      <option value="all">All priorities</option>
-      <option value="high">High</option>
-      <option value="medium">Medium</option>
-      <option value="low">Low</option>
-    </select></label
-  >
-  <label class="filter-select"
-    ><span>Assignee</span
-    ><select
-      [value]="assignee()"
-      (change)="assigneeChange.emit($any($event.target).value)"
-    >
-      <option value="all">All members</option>
-      @for (person of assignees(); track person.id) {
-        <option [value]="person.id">{{ person.name }}</option>
-      }
-    </select></label
-  >
-  <button class="filter-button" (click)="reset.emit()">↺ Reset</button>
+      ↻
+    </button>
+    <button class="create-button" (click)="createTask.emit()">
+      ＋ New Task
+    </button>
+  </div>
 </div>
