@@ -1,4 +1,33 @@
 @import "@angular/material/prebuilt-themes/azure-blue.css";
+
+:root {
+  --font-family-base: "Inter", Arial, sans-serif;
+
+  --color-primary: #1976d2;
+  --color-primary-hover: #125eac;
+  --color-focus-outline: #90caf9;
+  --color-page-background: #f5f7fa;
+  --color-surface: #fff;
+  --color-surface-muted: #f0f2f5;
+  --color-border: #e5e9ee;
+  --color-border-subtle: #edf0f4;
+  --color-border-control: #e0e5eb;
+  --color-text: #202938;
+  --color-text-heading: #273244;
+  --color-text-strong: #303b4c;
+  --color-text-secondary: #566173;
+  --color-text-filter: #596577;
+  --color-text-muted: #9aa3af;
+  --color-text-faint: #a1a9b4;
+  --color-text-navigation-muted: #7c8796;
+  --color-text-analytics-secondary: #697586;
+  --color-status-in-progress: #ff9800;
+  --color-status-done: #43a047;
+  --color-success: #388e3c;
+  --color-danger: #d32f2f;
+  --color-shadow-subtle: #1f293706;
+}
+
 *,
 *::before,
 *::after {
@@ -13,8 +42,8 @@ html,
 body {
   min-height: 100%;
   margin: 0;
-  font-family: "Inter", Arial, sans-serif;
-  background: #f5f7fa;
+  font-family: var(--font-family-base);
+  background: var(--color-page-background);
 }
 button,
 input,
@@ -27,6 +56,6 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #90caf9;
+  outline: 3px solid var(--color-focus-outline);
   outline-offset: 2px;
 }

@@ -10,7 +10,7 @@
   flex-direction: column;
   align-self: flex-start;
   padding: 24px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: 2px 0 8px #1f293708;
 }
 .sidebar nav {
@@ -39,19 +39,19 @@
   text-align: center;
 }
 .nav-item.active {
-  background: #1976d2;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 .nav-item.active span {
-  color: #fff;
+  color: var(--color-surface);
 }
 .new-task-button {
   margin-top: 52px;
   padding: 10px 16px;
   border: 0;
   border-radius: 5px;
-  background: #1976d2;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -61,7 +61,7 @@
     transform 0.18s;
 }
 .new-task-button:hover {
-  background: #125eac;
+  background: var(--color-primary-hover);
 }
 .sidebar-bottom {
   margin-top: auto;
@@ -71,7 +71,7 @@
   align-items: center;
   gap: 10px;
   padding: 12px 10px;
-  border: 1px solid #edf0f4;
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
   color: #7c8797;
 }
@@ -82,7 +82,7 @@
   place-items: center;
   border-radius: 50%;
   background: #eef5fd;
-  color: #1976d2;
+  color: var(--color-primary);
   font-weight: 700;
 }
 .help-card div,
@@ -93,7 +93,7 @@
 }
 .help-card strong,
 .sidebar-user strong {
-  color: #303b4c;
+  color: var(--color-text-strong);
   font-size: 11px;
 }
 .help-card small,
@@ -107,7 +107,7 @@
   gap: 10px;
   margin-top: 18px;
   padding-top: 18px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid var(--color-border-subtle);
 }
 .avatar {
   display: grid;
@@ -116,8 +116,8 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #1976d2;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-surface);
   font-size: 14px;
   font-weight: 600;
 }

@@ -10,10 +10,10 @@
 .stat-card {
   min-height: 140px;
   padding: 18px 20px;
-  border: 1px solid #edf0f4;
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 3px 12px #1f293706;
+  background: var(--color-surface);
+  box-shadow: 0 3px 12px var(--color-shadow-subtle);
 }
 .stat-top {
   display: flex;
@@ -34,7 +34,7 @@
 }
 .stat-value {
   margin: 8px 0 3px;
-  color: #202938;
+  color: var(--color-text);
   font-size: 29px;
   font-weight: 700;
   line-height: 1.2;
@@ -44,11 +44,11 @@
   font-size: 10px;
 }
 .stat-change strong {
-  color: #388e3c;
+  color: var(--color-success);
   font-weight: 600;
 }
 .stat-change.negative strong {
-  color: #d32f2f;
+  color: var(--color-danger);
 }
 .stat-change.neutral strong {
   color: #f28c28;
@@ -58,7 +58,7 @@
 .skeleton i {
   display: block;
   border-radius: 5px;
-  background: linear-gradient(90deg, #f0f2f5, #e6eaf0, #f0f2f5);
+  background: linear-gradient(90deg, var(--color-surface-muted), #e6eaf0, var(--color-surface-muted));
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }

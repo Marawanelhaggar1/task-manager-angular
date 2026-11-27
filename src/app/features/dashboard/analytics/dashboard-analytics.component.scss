@@ -11,10 +11,10 @@
 .panel {
   min-width: 0;
   padding: 18px 20px;
-  border: 1px solid #edf0f4;
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 3px 12px #1f293706;
+  background: var(--color-surface);
+  box-shadow: 0 3px 12px var(--color-shadow-subtle);
 }
 .panel-heading {
   display: flex;
@@ -24,13 +24,13 @@
 }
 .panel h2 {
   margin: 0;
-  color: #273244;
+  color: var(--color-text-heading);
   font-size: 14px;
   font-weight: 650;
 }
 .panel-heading p {
   margin: 5px 0 0;
-  color: #9aa3af;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 .select-quiet,
@@ -44,7 +44,7 @@
   padding: 6px 8px;
   border: 1px solid #e8ebef;
   border-radius: 5px;
-  color: #697586;
+  color: var(--color-text-analytics-secondary);
   font: inherit;
   font-size: 10px;
 }
@@ -69,7 +69,7 @@
   height: 78px;
   place-content: center;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-surface);
   text-align: center;
 }
 .donut strong {
@@ -104,13 +104,13 @@
   border-radius: 50%;
 }
 .dot.blue {
-  background: #1976d2;
+  background: var(--color-primary);
 }
 .dot.orange {
-  background: #ff9800;
+  background: var(--color-status-in-progress);
 }
 .dot.green {
-  background: #43a047;
+  background: var(--color-status-done);
 }
 .more-button {
   color: #8993a0;
@@ -125,7 +125,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 7px;
-  color: #697586;
+  color: var(--color-text-analytics-secondary);
   font-size: 10px;
 }
 .priority-line strong {
@@ -135,7 +135,7 @@
   height: 7px;
   overflow: hidden;
   border-radius: 8px;
-  background: #f0f2f5;
+  background: var(--color-surface-muted);
 }
 .bar-track i {
   display: block;
@@ -152,7 +152,7 @@
   background: #43a17b;
 }
 .text-link {
-  color: #1976d2;
+  color: var(--color-primary);
   font: inherit;
   font-size: 10px;
 }
@@ -174,7 +174,7 @@
   place-items: center;
   border-radius: 50%;
   background: #eaf2fc;
-  color: #1976d2;
+  color: var(--color-primary);
   font-size: 10px;
   font-weight: 700;
 }
@@ -184,7 +184,7 @@
 }
 .activity-item p {
   margin: 0;
-  color: #7c8796;
+  color: var(--color-text-navigation-muted);
   font-size: 9px;
   line-height: 1.4;
 }
@@ -203,11 +203,11 @@
 .activity-item time {
   display: block;
   margin-top: 3px;
-  color: #a1a9b4;
+  color: var(--color-text-faint);
   font-size: 8px;
 }
 .empty-note {
-  color: #9aa3af;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 @media (max-width: 1300px) {

@@ -123,7 +123,7 @@ export class DashboardComponent {
     const total = Math.max(this.tasks().length, 1);
     const a = (this.groupedTasks().todo.length / total) * 100;
     const b = (this.groupedTasks().in_progress.length / total) * 100 + a;
-    return `conic-gradient(#1976d2 0 ${a}%, #ff9800 ${a}% ${b}%, #43a047 ${b}% 100%)`;
+    return `conic-gradient(var(--color-primary) 0 ${a}%, var(--color-status-in-progress) ${a}% ${b}%, var(--color-status-done) ${b}% 100%)`;
   });
   readonly prioritySummary = computed(() => {
     const all = this.tasks();
