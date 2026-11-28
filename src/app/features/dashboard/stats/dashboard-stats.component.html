@@ -2,11 +2,9 @@
   @for (stat of stats(); track stat.id) {
     <article class="stat-card">
       <div class="stat-top">
-        <span
-          class="stat-icon"
-        
-          >{{ stat.icon }}</span
-        ><span>{{ stat.title }}</span>
+        <span class="stat-icon">{{ stat.icon }}</span><span>{{
+          stat.title
+        }}</span>
       </div>
       <div class="stat-value">{{ stat.value }}</div>
       <div
@@ -14,7 +12,7 @@
         [class.negative]="stat.changeType === 'negative'"
         [class.neutral]="stat.changeType === 'neutral'"
       >
-        {{ stat.change }} {{ stat.changeLabel }} 
+        {{ stat.change }} {{ stat.changeLabel }}
       </div>
     </article>
   }

@@ -1,10 +1,10 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { AppComponent } from './app/app.component';
-import { routes } from './app/app.routes';
-import { cacheInterceptor } from './app/core/cache.interceptor';
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { provideHttpClient, withInterceptors } from "@angular/common/http";
+import { provideAnimations } from "@angular/platform-browser/animations";
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+import { cacheInterceptor } from "./app/core/cache.interceptor";
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -12,4 +12,8 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(withInterceptors([cacheInterceptor])),
     provideAnimations(),
   ],
-}).catch((error: unknown) => console.error(error));
+}).catch((error: unknown) => {
+  // Keep bootstrap failures visible when Angular cannot start.
+  // eslint-disable-next-line no-console
+  console.error(error);
+});

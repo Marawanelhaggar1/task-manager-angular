@@ -1,5 +1,5 @@
 <header class="topbar">
-  <a class="brand"  aria-label="Task Manager home"
+  <a class="brand" aria-label="Task Manager home"
     ><span class="brand-mark">📋</span><span>Task Manager</span></a
   >
   <label class="global-search"
@@ -10,12 +10,10 @@
       [value]="search()"
       (input)="searchChange.emit($any($event.target).value)"
       aria-label="Search tasks"
-    /></label
-  >
+  /></label>
   <div class="top-actions">
     <button class="icon-button" aria-label="Notifications">
-      <span>🔔</span>
-      </button
+      <span>🔔</span></button
     ><button class="profile" aria-label="Signed in as John Doe">JD</button>
   </div>
 </header>

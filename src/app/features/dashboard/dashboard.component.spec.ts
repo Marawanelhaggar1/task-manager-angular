@@ -1,4 +1,9 @@
-import { signal } from "@angular/core";
+import { provideHttpClient } from "@angular/common/http";
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from "@angular/common/http/testing";
+import { provideZonelessChangeDetection, signal } from "@angular/core";
 import { FormBuilder } from "@angular/forms";
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { CdkDragDrop } from "@angular/cdk/drag-drop";
@@ -128,6 +133,73 @@ describe("DashboardComponent", () => {
     expect(component.showTaskForm()).toBe(false);
   });
 
+  it("updates visible global statistics after task mutations even with a filter active", async () => {
+    const component = fixture.componentInstance;
+    api.statisticsResource.value.set({
+      statistics: ["Total", "Completed", "In progress", "Overdue"].map(
+        (title, index) => ({
+          id: `stat-00${index + 1}`,
+          title,
+          value: 99,
+          icon: "",
+          change: "",
+          changeLabel: "",
+          changeType: "neutral",
+          color: "",
+        }),
+      ),
+    });
+    const updateTasks = (tasks: Task[]) =>
+      api.tasksResource.value.set({
+        tasks,
+        meta: { totalCount: tasks.length, lastUpdated: "" },
+      });
+    const counts = () => {
+      fixture.detectChanges();
+      return Array.from(
+        (fixture.nativeElement as HTMLElement).querySelectorAll(".stat-value"),
+        (card) => Number(card.textContent),
+      );
+    };
+    const overdue = { ...task, id: "overdue", dueDate: "2000-01-01T00:00:00Z" };
+    component.setSearch("no matching tasks");
+    expect(counts()).toEqual([1, 0, 0, 0]);
+
+    api.createTask.mockImplementationOnce(async () =>
+      updateTasks([task, overdue]),
+    );
+    component.openCreate();
+    component.form.patchValue({ title: overdue.title, dueDate: "2000-01-01" });
+    await component.saveTask();
+    expect(counts()).toEqual([2, 0, 0, 1]);
+
+    api.updateStatus.mockImplementationOnce(async () =>
+      updateTasks([task, { ...overdue, status: "done" }]),
+    );
+    await component.changeStatus(overdue, "done");
+    expect(counts()).toEqual([2, 1, 0, 0]);
+
+    api.updateStatus.mockImplementationOnce(async () =>
+      updateTasks([
+        { ...task, status: "in_progress" },
+        { ...overdue, status: "done" },
+      ]),
+    );
+    await component.changeStatus(task, "in_progress");
+    expect(counts()).toEqual([2, 1, 1, 0]);
+
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    try {
+      api.deleteTask.mockImplementationOnce(async () =>
+        updateTasks([{ ...task, status: "in_progress" }]),
+      );
+      await component.deleteTask(overdue);
+      expect(counts()).toEqual([1, 0, 1, 0]);
+    } finally {
+      confirm.mockRestore();
+    }
+  });
+
   it("shows a useful error when a task move fails", async () => {
     api.updateStatus.mockRejectedValueOnce(new Error("offline"));
     await fixture.componentInstance.changeStatus(task, "done");
@@ -223,5 +295,53 @@ describe("DashboardComponent", () => {
     );
 
     expect(api.moveTask).toHaveBeenCalledWith(task, "done", [], [task]);
+  });
+});
+
+describe("Dashboard HTTP integration", () => {
+  it("creates a task through the mock API and reloads the displayed total", async () => {
+    TestBed.configureTestingModule({
+      imports: [DashboardComponent],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
+    });
+    const fixture = TestBed.createComponent(DashboardComponent);
+    const http = TestBed.inject(HttpTestingController);
+    const statistics = [{ id: "stat-001", title: "Total Tasks", value: 99 }];
+    const root = fixture.nativeElement as HTMLElement;
+    const total = () => root.querySelector(".stat-value")?.textContent?.trim();
+
+    TestBed.tick();
+    http.expectOne("/api/tasks").flush([]);
+    http.expectOne("/api/statistics").flush(statistics);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(total()).toBe("0");
+
+    const dashboard = fixture.componentInstance;
+    dashboard.openCreate();
+    dashboard.form.patchValue({
+      title: "Integration task",
+      dueDate: "2099-12-31",
+    });
+    const save = dashboard.saveTask();
+    const post = http.expectOne({ url: "/api/tasks", method: "POST" });
+    expect(post.request.body.title).toBe("Integration task");
+    post.flush(post.request.body);
+    await save;
+
+    TestBed.tick();
+    http
+      .expectOne({ url: "/api/tasks", method: "GET" })
+      .flush([post.request.body]);
+    http.expectOne("/api/statistics").flush(statistics);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(total()).toBe("1");
+    expect(root.textContent).toContain("Integration task");
+    http.verify();
   });
 });

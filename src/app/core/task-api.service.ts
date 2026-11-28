@@ -1,6 +1,7 @@
 import { Injectable, signal } from "@angular/core";
 import { HttpClient, httpResource } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
+import { invalidateTaskCache } from "./cache.interceptor";
 import {
   Assignee,
   Statistic,
@@ -78,17 +79,11 @@ export class TaskApiService {
     task: Omit<Task, "id" | "createdAt" | "updatedAt">,
   ): Promise<void> {
     const now = new Date().toISOString();
-    const nextOrder =
-      Math.max(
-        -1,
-        ...(this.tasksResource.value()?.tasks ?? [])
-          .filter((existing) => existing.status === task.status)
-          .map((existing, index) => existing.order ?? index),
-      ) + 1;
     await firstValueFrom(
       this.client.post("/api/tasks", {
         ...task,
-        order: task.order ?? nextOrder,
+        completedAt: task.status === "done" ? now : undefined,
+        order: task.order ?? this.nextOrder(task.status),
         id: `task-${crypto.randomUUID()}`,
         createdAt: now,
         updatedAt: now,
@@ -98,39 +93,38 @@ export class TaskApiService {
   }
 
   async updateTask(task: Task): Promise<void> {
+    const previous = this.currentTasks.find(({ id }) => id === task.id);
+    const now = new Date().toISOString();
     await firstValueFrom(
       this.client.put(`/api/tasks/${task.id}`, {
         ...task,
-        updatedAt: new Date().toISOString(),
+        completedAt:
+          task.status === "done" ? (task.completedAt ?? now) : undefined,
+        order:
+          previous && previous.status !== task.status
+            ? this.nextOrder(task.status, task.id)
+            : task.order,
+        updatedAt: now,
       }),
     );
     this.refresh();
   }
 
   async updateStatus(task: Task, status: TaskStatus): Promise<void> {
-    const completedAt =
-      status === "done" ? new Date().toISOString() : undefined;
-    const targetTasks = (this.tasksResource.value()?.tasks ?? []).filter(
-      (existing) => existing.status === status && existing.id !== task.id,
-    );
-    const nextOrder =
-      Math.max(
-        -1,
-        ...targetTasks.map((existing, index) => existing.order ?? index),
-      ) + 1;
+    const now = new Date().toISOString();
     await firstValueFrom(
       this.client.patch(`/api/tasks/${task.id}`, {
         status,
-        order: nextOrder,
-        completedAt,
-        updatedAt: new Date().toISOString(),
+        order: this.nextOrder(status, task.id),
+        completedAt: status === "done" ? (task.completedAt ?? now) : null,
+        updatedAt: now,
       }),
     );
     this.refresh();
   }
 
   async updateOrder(tasks: readonly Pick<Task, "id">[]): Promise<void> {
-    const status = (this.tasksResource.value()?.tasks ?? []).find(
+    const status = this.currentTasks.find(
       (task) => task.id === tasks[0]?.id,
     )?.status;
     const orderedTasks = status ? this.buildColumnOrder(status, tasks) : tasks;
@@ -148,6 +142,7 @@ export class TaskApiService {
     sourceTasks: readonly Pick<Task, "id">[],
     targetTasks: readonly Pick<Task, "id">[],
   ): Promise<void> {
+    const now = new Date().toISOString();
     const sourceOrder = this.buildColumnOrder(
       task.status,
       sourceTasks,
@@ -166,7 +161,13 @@ export class TaskApiService {
       ...targetOrder.map((item, order) =>
         firstValueFrom(
           this.client.patch(`/api/tasks/${item.id}`, {
-            ...(item.id === task.id ? { status } : {}),
+            ...(item.id === task.id
+              ? {
+                  status,
+                  completedAt: status === "done" ? now : null,
+                  updatedAt: now,
+                }
+              : {}),
             order,
           }),
         ),
@@ -182,7 +183,7 @@ export class TaskApiService {
     omittedId?: string,
     movedTask?: Task,
   ): Pick<Task, "id">[] {
-    const column = (this.tasksResource.value()?.tasks ?? [])
+    const column = this.currentTasks
       .filter((task) => task.status === status && task.id !== omittedId)
       .map((task, index) => ({ task, index }))
       .sort(
@@ -203,7 +204,9 @@ export class TaskApiService {
     );
     let nextVisible = 0;
     const result: Pick<Task, "id">[] = column.map((task) =>
-      visibleIds.has(task.id) ? (reorderedVisible[nextVisible++] ?? task) : task,
+      visibleIds.has(task.id)
+        ? (reorderedVisible[nextVisible++] ?? task)
+        : task,
     );
 
     if (movedTask) {
@@ -231,7 +234,23 @@ export class TaskApiService {
     this.refresh();
   }
 
+  private get currentTasks(): readonly Task[] {
+    return this.tasksResource.error()
+      ? []
+      : (this.tasksResource.value()?.tasks ?? []);
+  }
+
+  private nextOrder(status: TaskStatus, omittedId?: string): number {
+    const column = this.currentTasks.filter(
+      (task) => task.status === status && task.id !== omittedId,
+    );
+    return (
+      Math.max(-1, ...column.map((task, index) => task.order ?? index)) + 1
+    );
+  }
+
   refresh(): void {
+    invalidateTaskCache();
     this.tasksResource.reload();
     this.statisticsResource.reload();
   }

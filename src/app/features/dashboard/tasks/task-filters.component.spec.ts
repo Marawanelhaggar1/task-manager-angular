@@ -23,7 +23,7 @@ describe("TaskFiltersComponent", () => {
   it("renders status tabs, priority, assignee, and create controls", () => {
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelectorAll(".status-tab")).toHaveLength(4);
+    expect(element.querySelectorAll(".status-tab").length).toBe(4);
     expect(
       element.querySelector('[aria-label="Filter by priority"]'),
     ).toBeTruthy();

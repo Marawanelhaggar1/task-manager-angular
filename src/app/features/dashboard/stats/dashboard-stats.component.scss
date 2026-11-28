@@ -45,10 +45,10 @@
   color: var(--color-success);
 }
 
-.stat-change.negative  {
+.stat-change.negative {
   color: var(--color-danger);
 }
-.stat-change.neutral  {
+.stat-change.neutral {
   color: #f28c28;
 }
 .skeleton span,
@@ -56,7 +56,12 @@
 .skeleton i {
   display: block;
   border-radius: 5px;
-  background: linear-gradient(90deg, var(--color-surface-muted), #e6eaf0, var(--color-surface-muted));
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-muted),
+    #e6eaf0,
+    var(--color-surface-muted)
+  );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }

@@ -12,11 +12,7 @@ import { TaskFiltersComponent } from "./task-filters.component";
 @Component({
   selector: "app-task-board",
   standalone: true,
-  imports: [
-    DragDropModule,
-    TaskCardComponent,
-    TaskFiltersComponent,
-  ],
+  imports: [DragDropModule, TaskCardComponent, TaskFiltersComponent],
   templateUrl: "./task-board.component.html",
   styleUrl: "./task-board.component.scss",
   changeDetection: ChangeDetectionStrategy.OnPush,

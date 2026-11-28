@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { FormControl, FormGroup, Validators } from "@angular/forms";
+import { FormArray, FormControl, FormGroup, Validators } from "@angular/forms";
 import { vi } from "vitest";
 import { TaskFormComponent } from "./task-form.component";
 
@@ -23,7 +23,7 @@ describe("TaskFormComponent", () => {
         status: new FormControl("todo", { nonNullable: true }),
         dueDate: new FormControl("", { nonNullable: true }),
         assigneeId: new FormControl("user-001", { nonNullable: true }),
-        tags: new FormControl("", { nonNullable: true }),
+        tags: new FormArray<FormControl<string>>([]),
       }),
     );
     fixture.componentRef.setInput("assignees", []);
@@ -48,6 +48,24 @@ describe("TaskFormComponent", () => {
       .querySelector("form")
       .dispatchEvent(new Event("submit"));
     expect(saveSpy).toHaveBeenCalled();
+  });
+
+  it("adds and removes tag controls in the rendered form", () => {
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const add = Array.from(root.querySelectorAll("button")).find(
+      (button) => button.textContent?.trim() === "Add tag",
+    );
+    add?.click();
+    fixture.detectChanges();
+    const input = root.querySelector<HTMLInputElement>(".tag-row input")!;
+    input.value = "Release";
+    input.dispatchEvent(new Event("input"));
+    expect(fixture.componentInstance.tags.value).toEqual(["Release"]);
+    root.querySelector<HTMLButtonElement>(".tag-row button")?.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.tags.value).toEqual([]);
+    expect(root.querySelector(".tag-row")).toBeNull();
   });
 
   it("shows API errors and disables submission while saving", () => {

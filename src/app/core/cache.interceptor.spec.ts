@@ -42,6 +42,21 @@ describe("cacheInterceptor", () => {
     httpMock.expectNone("/api/tasks?case=cache-test");
   });
 
+  it("does not cache reads that started before a mutation", async () => {
+    const url = "/api/tasks?case=in-flight";
+    const stale = firstValueFrom(http.get(url));
+    const staleRequest = httpMock.expectOne(url);
+    const mutation = firstValueFrom(http.patch("/api/tasks/task-1", {}));
+    httpMock.expectOne("/api/tasks/task-1").flush({});
+    await mutation;
+    staleRequest.flush({ value: "old" });
+    await stale;
+
+    const fresh = firstValueFrom(http.get(url));
+    httpMock.expectOne(url).flush({ value: "new" });
+    expect(await fresh).toEqual({ value: "new" });
+  });
+
   it("invalidates cached task and statistics reads after a mutation", async () => {
     const taskUrl = "/api/tasks?case=invalidation-test";
     const statsUrl = "/api/statistics?case=invalidation-test";

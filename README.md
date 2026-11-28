@@ -8,7 +8,7 @@ A standalone Angular 21 task-management dashboard based on the supplied Figma ov
 - `httpResource` for reactive GET requests; `HttpClient` for create/update/delete mutations.
 - JSON Server as the local mock REST API.
 - Angular CDK drag-and-drop for status changes and ordering.
-- Angular Material theme foundation with custom SCSS to match the supplied design.
+- Angular Material buttons, CDK focus trapping, and custom SCSS.
 - Strict TypeScript, reactive forms, accessible labels, loading/error states and responsive breakpoints.
 
 > `httpResource` is experimental in Angular 20/21. Angular's current documentation describes it as a reactive wrapper around `HttpClient`; GETs are eager and mutations should use `HttpClient` directly. Review the Angular docs before upgrading the framework version.
@@ -17,18 +17,18 @@ A standalone Angular 21 task-management dashboard based on the supplied Figma ov
 
 - Task create/edit/delete, title/description search, and status/priority/assignee filters.
 - Three-column To Do / In Progress / Done board with drag-and-drop status changes and persisted column order.
-- Statistic cards, status distribution visualization, priority breakdown and recent activity feed.
+- Live statistic cards calculated from all tasks, status and priority charts, and recent activity.
 - Mock team/assignee data.
-- Reactive form validation, confirmation before delete, loading skeleton and API error feedback.
+- Reactive form validation with dynamic tag controls, confirmation before delete, loading skeletons, and API error feedback with manual retry.
 - 30-second GET response cache invalidated after mutations.
 - Lazy-loaded dashboard route and responsive desktop/tablet/mobile layouts.
 
 ## Run locally
 
-Requirements: Node.js compatible with Angular 21 and npm.
+Use Node.js 24.15 or newer within the Node 24 release line, and npm. CI uses Node 24.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -37,7 +37,7 @@ This starts:
 - Angular dev server at `http://localhost:4200`
 - JSON Server at `http://localhost:3000`
 
-The Angular dev-server proxy maps `/api/*` to JSON Server. If you prefer separate terminals:
+The dev-server proxy in `proxy.conf.json` forwards `/api/*` to JSON Server and strips the `/api` prefix. Local development requires no environment variables. When hosting a production build, configure the host to serve the SPA and proxy the same API prefix to a backend. If you prefer separate terminals:
 
 ```bash
 npm run mock-api
@@ -52,6 +52,7 @@ npm test
 npm run test:coverage
 npm run lint
 npm run format
+npm run format:check
 ```
 
 ## API
@@ -65,7 +66,7 @@ The mock API reads `db.json`:
 - `DELETE /tasks/:id`
 - `GET /statistics`
 
-To regenerate assignment-style sample data, use the supplied `generate-data.js` script in the `data-fetching/` directory (or copy it to the repository root and run `node generate-data.js`).
+Run `node data-fetching/generate-data.js` to generate fresh `tasks.json` and `statistics.json` snapshots in `data-fetching/`. JSON Server reads the root `db.json`, whose top-level `tasks` and `statistics` properties are arrays. To refresh the seed before submission, copy the generated arrays into those properties after backing up any local task edits.
 
 ## Architecture
 
@@ -77,9 +78,9 @@ To regenerate assignment-style sample data, use the supplied `generate-data.js` 
 
 ## Testing and quality notes
 
-The project uses the Angular unit-test target with Vitest and jsdom, plus strict TypeScript. Component specs cover dashboard filtering and task actions, analytics, header, sidenav, statistics, board, filters, cards and task form. API mutation and cache behavior also have tests. Current full-source coverage reports 84.48% lines and 85.36% statements; function coverage is 76.69%, so edge-case and integration coverage remains useful.
+The project uses the Angular unit-test target with Vitest and jsdom, plus strict TypeScript. Component specs cover dashboard filtering and task actions, analytics, header, sidenav, statistics, board, filters, cards and task form. API mutation and cache behavior also have tests. Dashboard integration specs cover live statistics with an active filter and the HTTP create-and-reload flow. The coverage command enforces a global 80% minimum in each category. The latest local run reported 90.51% lines, 90.54% statements, 85.51% branches, and 84.61% functions.
 
-ESLint/Prettier scripts are provided as a starting point. For a team repository, add the Angular ESLint packages and configure Husky + lint-staged as part of the final quality pass.
+Husky runs ESLint and Prettier checks before committing. GitHub Actions runs the production build, lint, formatting check, and coverage suite.
 
 ## Follow-up improvements
 

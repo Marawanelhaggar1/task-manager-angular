@@ -19,10 +19,10 @@ $font-weight-bold: 700;
   position: relative;
   padding: 15px;
   border: 1px solid var(--color-border-task-card);
-  
+
   border-radius: 8px;
   background: var(--color-surface);
-  
+
   box-shadow: 0 2px 6px var(--color-shadow-subtle);
   cursor: grab;
   transition:
@@ -33,7 +33,7 @@ $font-weight-bold: 700;
   --color-shadow-task-card-hover: var(--color-shadow-task-card-due-soon-hover);
 
   border-color: var(--color-border-task-card);
-  
+
   border-left: 4px solid var(--color-danger);
   background: var(--color-danger-background);
 }
@@ -88,7 +88,7 @@ $font-weight-bold: 700;
   padding: 0;
   border: 0;
   margin-bottom: 10px;
-  background: transparent; 
+  background: transparent;
   color: var(--color-text-task-card);
   text-align: left;
   font: inherit;
@@ -108,9 +108,8 @@ $font-weight-bold: 700;
   -webkit-line-clamp: 2;
 }
 .task-meta {
- 
-    margin-bottom: 7px;
-  
+  margin-bottom: 7px;
+
   .due-date {
     margin-bottom: 7px;
     display: inline-flex;
@@ -125,15 +124,14 @@ $font-weight-bold: 700;
       color: var(--color-danger);
     }
   }
-  
-  .tags{
-  gap: 5px;
-   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-  .task-tag {
 
+  .tags {
+    gap: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .task-tag {
     border-radius: 3px;
     font-weight: $font-weight-regular;
     color: var(--color-text-task-card-muted);

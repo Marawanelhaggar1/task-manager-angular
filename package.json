@@ -10,6 +10,7 @@
     "test:coverage": "ng test --watch=false --coverage --coverage-include=src/app/**/*.ts --coverage-exclude=src/app/**/*.spec.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "mock-api": "json-server --watch db.json --host 0.0.0.0 --port 3000",
     "dev": "concurrently \"npm:mock-api\" \"npm:start\"",
     "prepare": "husky"

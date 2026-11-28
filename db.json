@@ -55,9 +55,7 @@
         "avatar": "JD",
         "email": "john.doe@company.com"
       },
-      "tags": [
-        "Design"
-      ],
+      "tags": ["Design"],
       "createdAt": "2026-11-23T09:00:00.000Z",
       "updatedAt": "2026-11-27T17:42:16.166Z",
       "completedAt": "2026-11-25T15:11:41.670Z",
@@ -76,9 +74,7 @@
         "avatar": "SS",
         "email": "sarah.smith@company.com"
       },
-      "tags": [
-        "Documentation"
-      ],
+      "tags": ["Documentation"],
       "createdAt": "2026-11-13T09:00:00.000Z",
       "updatedAt": "2026-11-27T17:42:09.390Z",
       "order": 2
@@ -96,13 +92,10 @@
         "avatar": "MJ",
         "email": "mike.johnson@company.com"
       },
-      "tags": [
-        "Frontend",
-        "Security"
-      ],
+      "tags": ["Frontend", "Security"],
       "createdAt": "2026-11-20T09:00:00.000Z",
       "updatedAt": "2026-11-25T10:00:00.000Z",
-      "order": 2
+      "order": 1
     },
     {
       "id": "task-004",
@@ -117,9 +110,7 @@
         "avatar": "ED",
         "email": "emily.davis@company.com"
       },
-      "tags": [
-        "QA"
-      ],
+      "tags": ["QA"],
       "createdAt": "2026-11-21T09:00:00.000Z",
       "updatedAt": "2026-11-26T00:25:23.840Z",
       "completedAt": "2026-11-26T00:25:23.840Z",
@@ -138,12 +129,10 @@
         "avatar": "JD",
         "email": "john.doe@company.com"
       },
-      "tags": [
-        "Frontend"
-      ],
+      "tags": ["Frontend"],
       "createdAt": "2026-11-17T09:00:00.000Z",
       "updatedAt": "2026-11-27T17:40:24.538Z",
-      "order": 1
+      "order": 2
     },
     {
       "id": "task-006",
@@ -158,9 +147,7 @@
         "avatar": "SS",
         "email": "sarah.smith@company.com"
       },
-      "tags": [
-        "Analytics"
-      ],
+      "tags": ["Analytics"],
       "createdAt": "2026-11-19T09:00:00.000Z",
       "updatedAt": "2026-11-24T15:00:00.000Z",
       "order": 0
@@ -178,9 +165,7 @@
         "avatar": "MJ",
         "email": "mike.johnson@company.com"
       },
-      "tags": [
-        "Performance"
-      ],
+      "tags": ["Performance"],
       "createdAt": "2026-11-18T09:00:00.000Z",
       "updatedAt": "2026-11-27T17:42:14.744Z",
       "order": 0
@@ -198,9 +183,7 @@
         "avatar": "ED",
         "email": "emily.davis@company.com"
       },
-      "tags": [
-        "Release"
-      ],
+      "tags": ["Release"],
       "createdAt": "2026-11-12T09:00:00.000Z",
       "updatedAt": "2026-11-27T17:42:18.599Z",
       "completedAt": "2026-11-24T08:00:00.000Z",
@@ -219,9 +202,7 @@
         "avatar": "JD",
         "email": "john.doe@company.com"
       },
-      "tags": [
-        "DevOps"
-      ],
+      "tags": ["DevOps"],
       "createdAt": "2026-11-10T09:00:00.000Z",
       "updatedAt": "2026-11-21T08:00:00.000Z",
       "completedAt": "2026-11-21T08:00:00.000Z",

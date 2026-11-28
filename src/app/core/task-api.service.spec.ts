@@ -63,7 +63,11 @@ describe("TaskApiService", () => {
     const move = service.moveTask(task, "done", [], [{ id: "task-a" }]);
     const request = httpMock.expectOne("/api/tasks/task-a");
     expect(request.request.method).toBe("PATCH");
-    expect(request.request.body).toEqual({ status: "done", order: 0 });
+    expect(request.request.body.status).toBe("done");
+    expect(request.request.body.order).toBe(0);
+    expect(request.request.body.completedAt).toBe(
+      request.request.body.updatedAt,
+    );
     request.flush({});
 
     await move;
@@ -111,6 +115,18 @@ describe("TaskApiService", () => {
     request.flush({});
     await update;
     expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("clears the completion timestamp when reopening a task", async () => {
+    const task = {
+      id: "reopened",
+      completedAt: "2026-11-01T12:00:00Z",
+    } as Parameters<TaskApiService["updateStatus"]>[0];
+    const update = service.updateStatus(task, "todo");
+    const request = httpMock.expectOne("/api/tasks/reopened");
+    expect(request.request.body.completedAt).toBeNull();
+    request.flush({});
+    await update;
   });
 
   it("deletes tasks and reloads the task resources", async () => {

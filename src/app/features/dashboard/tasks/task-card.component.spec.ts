@@ -41,9 +41,9 @@ describe("TaskCardComponent", () => {
   });
 
   it("shows the red card, red pill, and warning icon only for upcoming unfinished tasks within 48 hours", () => {
-    const now = vi.spyOn(Date, "now").mockReturnValue(
-      new Date("2026-12-14T23:59:59").getTime(),
-    );
+    const now = vi
+      .spyOn(Date, "now")
+      .mockReturnValue(new Date("2026-12-14T23:59:59").getTime());
     const element = fixture.nativeElement as HTMLElement;
 
     try {
@@ -59,7 +59,9 @@ describe("TaskCardComponent", () => {
           element.querySelector(".task-card")?.classList.contains("due-soon"),
         ).toBe(dueSoon);
         expect(
-          element.querySelector(".priority-pill")?.classList.contains("due-soon"),
+          element
+            .querySelector(".priority-pill")
+            ?.classList.contains("due-soon"),
         ).toBe(dueSoon);
         expect(Boolean(element.querySelector(".due-date-warning"))).toBe(
           dueSoon,

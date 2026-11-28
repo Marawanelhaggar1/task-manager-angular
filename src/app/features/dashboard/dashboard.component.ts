@@ -64,11 +64,17 @@ export class DashboardComponent {
     status: ["todo" as TaskStatus, Validators.required],
     dueDate: ["", Validators.required],
     assigneeId: ["user-001", Validators.required],
-    tags: [""],
+    tags: this.fb.nonNullable.array<string>([]),
   });
 
+  readonly allTasks = computed(() =>
+    this.api.tasksResource.error()
+      ? []
+      : (this.api.tasksResource.value()?.tasks ?? []),
+  );
+
   readonly tasks = computed(() => {
-    const source = this.api.tasksResource.value()?.tasks ?? [];
+    const source = this.allTasks();
     const query = this.search().trim().toLowerCase();
     return source
       .map((task, index) => ({ task, index }))
@@ -101,9 +107,22 @@ export class DashboardComponent {
     done: this.tasks().filter((task) => task.status === "done"),
   }));
 
-  readonly stats = computed(
-    () => this.api.statisticsResource.value()?.statistics ?? [],
-  );
+  readonly stats = computed(() => {
+    if (this.loadErrorMessage()) return [];
+    const tasks = this.allTasks();
+    const counts = new Map([
+      ["stat-001", tasks.length],
+      ["stat-002", tasks.filter((task) => task.status === "done").length],
+      [
+        "stat-003",
+        tasks.filter((task) => task.status === "in_progress").length,
+      ],
+      ["stat-004", tasks.filter((task) => this.isOverdue(task)).length],
+    ]);
+    return (this.api.statisticsResource.value()?.statistics ?? []).map(
+      (stat) => ({ ...stat, value: counts.get(stat.id) ?? stat.value }),
+    );
+  });
   readonly statusCounts = computed(() => ({
     todo: this.groupedTasks().todo.length,
     in_progress: this.groupedTasks().in_progress.length,
@@ -192,6 +211,7 @@ export class DashboardComponent {
 
   openCreate(status: TaskStatus = "todo"): void {
     this.editingTask.set(null);
+    this.form.controls.tags.clear();
     this.form.reset({
       title: "",
       description: "",
@@ -199,7 +219,6 @@ export class DashboardComponent {
       status,
       dueDate: "",
       assigneeId: "user-001",
-      tags: "",
     });
     this.errorMessage.set("");
     this.showTaskForm.set(true);
@@ -207,14 +226,15 @@ export class DashboardComponent {
 
   openEdit(task: Task): void {
     this.editingTask.set(task);
+    this.form.setControl("tags", this.fb.nonNullable.array(task.tags));
     this.form.reset({
       title: task.title,
       description: task.description,
       priority: task.priority,
       status: task.status,
-      dueDate: task.dueDate,
+      dueDate: task.dueDate.slice(0, 10),
       assigneeId: task.assignee.id,
-      tags: task.tags.join(", "),
+      tags: task.tags,
     });
     this.errorMessage.set("");
     this.showTaskForm.set(true);
@@ -228,6 +248,11 @@ export class DashboardComponent {
   }
 
   closeForm(): void {
+    if (this.saving()) return;
+    this.dismissForm();
+  }
+
+  private dismissForm(): void {
     this.showTaskForm.set(false);
     this.editingTask.set(null);
   }
@@ -250,15 +275,12 @@ export class DashboardComponent {
         status: value.status,
         dueDate: value.dueDate,
         assignee,
-        tags: value.tags
-          .split(",")
-          .map((tag) => tag.trim())
-          .filter(Boolean),
+        tags: [...new Set(value.tags.map((tag) => tag.trim()).filter(Boolean))],
       };
       const current = this.editingTask();
       if (current) await this.api.updateTask({ ...current, ...payload });
       else await this.api.createTask(payload);
-      this.closeForm();
+      this.dismissForm();
     } catch {
       this.errorMessage.set(
         "Could not save this task. Check that the mock API is running and try again.",
@@ -342,7 +364,7 @@ export class DashboardComponent {
   isOverdue(task: Task): boolean {
     return (
       task.status !== "done" &&
-      new Date(`${task.dueDate}T23:59:59`) < new Date()
+      new Date(`${task.dueDate.slice(0, 10)}T23:59:59`) < new Date()
     );
   }
   trackTask(_index: number, task: Task): string {

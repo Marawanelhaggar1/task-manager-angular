@@ -32,7 +32,7 @@ export class TaskCardComponent {
     const { status, dueDate } = this.task();
     if (status === "done") return Number.NaN;
 
-    return new Date(`${dueDate}T23:59:59`).getTime() - Date.now();
+    return new Date(`${dueDate.slice(0, 10)}T23:59:59`).getTime() - Date.now();
   });
   readonly overdue = computed(() => this.timeUntilDue() < 0);
   readonly dueSoon = computed(() => {

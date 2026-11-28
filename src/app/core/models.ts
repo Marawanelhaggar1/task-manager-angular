@@ -33,7 +33,7 @@ export interface Task {
   priority: TaskPriority;
   dueDate: string;
   isOverdue?: boolean;
-  completedAt?: string;
+  completedAt?: string | null;
   assignee: Assignee;
   tags: string[];
   createdAt: string;
