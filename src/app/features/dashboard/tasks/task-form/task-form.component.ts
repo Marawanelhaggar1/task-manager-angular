@@ -12,7 +12,7 @@ import {
   FormGroup,
   ReactiveFormsModule,
 } from "@angular/forms";
-import { Assignee, Task } from "../../../core/models";
+import { Assignee, Task } from "../../../../core/models";
 
 @Component({
   selector: "app-task-form",

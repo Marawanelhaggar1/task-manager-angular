@@ -6,7 +6,7 @@ import {
   output,
 } from "@angular/core";
 import { DatePipe } from "@angular/common";
-import { Task, TaskStatus } from "../../../core/models";
+import { Task, TaskStatus } from "../../../../core/models";
 
 const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
 

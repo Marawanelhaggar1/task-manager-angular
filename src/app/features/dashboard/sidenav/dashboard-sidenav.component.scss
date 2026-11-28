@@ -34,8 +34,8 @@
 }
 .nav-item span {
   width: 18px;
-  color: #7d8796;
-  font-size: 16px;
+  // color: #7d8796;
+  font-size: 9px;
   text-align: center;
 }
 .nav-item.active {
@@ -140,10 +140,11 @@
   .nav-item {
     justify-content: center;
     padding: 0;
+    gap: 0;
     font-size: 0;
   }
   .nav-item span {
-    font-size: 18px;
+    font-size: 14px;
   }
   .new-task-button {
     padding: 10px;

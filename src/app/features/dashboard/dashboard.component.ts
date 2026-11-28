@@ -18,7 +18,7 @@ import { DashboardSidenavComponent } from "./sidenav/dashboard-sidenav.component
 import { DashboardStatsComponent } from "./stats/dashboard-stats.component";
 import { DashboardAnalyticsComponent } from "./analytics/dashboard-analytics.component";
 import { TaskBoardComponent } from "./tasks/task-board.component";
-import { TaskFormComponent } from "./tasks/task-form.component";
+import { TaskFormComponent } from "./tasks/task-form/task-form.component";
 import { nonWhitespaceValidator } from "./tasks/task.validators";
 
 @Component({
