@@ -44,15 +44,16 @@
   border: 1px solid #e1e5eb;
   border-radius: 6px;
   color: #8993a2;
-}
-.global-search input {
-  width: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--color-text-heading);
-  font: inherit;
-  font-size: 12px;
+
+  input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text-heading);
+    font: inherit;
+    font-size: 12px;
+  }
 }
 
 .top-actions {
@@ -91,9 +92,10 @@
   .global-search {
     width: auto;
     flex: 1;
-  }
-  .global-search kbd {
-    display: none;
+
+    kbd {
+      display: none;
+    }
   }
   .brand {
     min-width: auto;
@@ -104,8 +106,10 @@
     width: 52px;
     height: 45px;
   }
-  .brand > span:last-child {
-    display: none;
+  .brand {
+    > span:last-child {
+      display: none;
+    }
   }
 }
 @media (max-width: 420px) {

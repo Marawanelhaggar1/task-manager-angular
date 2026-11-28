@@ -43,40 +43,46 @@
   font-size: 10px;
   font-weight: 400;
   color: var(--color-success);
-}
 
-.stat-change.negative {
-  color: var(--color-danger);
+  &.negative {
+    color: var(--color-danger);
+  }
+
+  &.neutral {
+    color: #f28c28;
+  }
 }
-.stat-change.neutral {
-  color: #f28c28;
-}
-.skeleton span,
-.skeleton b,
-.skeleton i {
-  display: block;
-  border-radius: 5px;
-  background: linear-gradient(
-    90deg,
-    var(--color-surface-muted),
-    #e6eaf0,
-    var(--color-surface-muted)
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s infinite;
-}
-.skeleton span {
-  width: 55%;
-  height: 12px;
-}
-.skeleton b {
-  width: 35%;
-  height: 29px;
-  margin: 14px 0;
-}
-.skeleton i {
-  width: 65%;
-  height: 9px;
+.skeleton {
+  span,
+  b,
+  i {
+    display: block;
+    border-radius: 5px;
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-muted),
+      #e6eaf0,
+      var(--color-surface-muted)
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+  }
+
+  span {
+    width: 55%;
+    height: 12px;
+  }
+
+  b {
+    width: 35%;
+    height: 29px;
+    margin: 14px 0;
+  }
+
+  i {
+    width: 65%;
+    height: 9px;
+  }
 }
 @keyframes shimmer {
   to {

@@ -28,25 +28,30 @@ $font-weight-bold: 700;
   transition:
     box-shadow 0.2s,
     transform 0.2s;
-}
-.task-card.due-soon {
-  --color-shadow-task-card-hover: var(--color-shadow-task-card-due-soon-hover);
 
-  border-color: var(--color-border-task-card);
+  &.due-soon {
+    --color-shadow-task-card-hover: var(
+      --color-shadow-task-card-due-soon-hover
+    );
 
-  border-left: 4px solid var(--color-danger);
-  background: var(--color-danger-background);
-}
+    border-color: var(--color-border-task-card);
 
-.task-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: 0 8px 20px 0 var(--color-shadow-task-card-hover);
-}
-.task-card.due-soon:hover {
-  border-color: var(--color-danger);
-}
-.task-card.cdk-drag-preview {
-  box-shadow: 0 12px 28px var(--color-shadow-task-card-drag);
+    border-left: 4px solid var(--color-danger);
+    background: var(--color-danger-background);
+  }
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 20px 0 var(--color-shadow-task-card-hover);
+  }
+
+  &.due-soon:hover {
+    border-color: var(--color-danger);
+  }
+
+  &.cdk-drag-preview {
+    box-shadow: 0 12px 28px var(--color-shadow-task-card-drag);
+  }
 }
 .task-card-top,
 .task-card-footer {
@@ -70,19 +75,22 @@ $font-weight-bold: 700;
   font-size: $priority-font-size;
   font-weight: $font-weight-semibold;
   text-transform: capitalize;
-}
-.priority-pill.medium {
-  background: var(--color-warning-background);
-  color: var(--color-warning);
-}
-.priority-pill.low {
-  background: var(--color-warning-background);
-  color: var(--color-success);
-}
-.priority-pill.high,
-.priority-pill.due-soon {
-  background: var(--color-danger-background);
-  color: var(--color-danger);
+
+  &.medium {
+    background: var(--color-warning-background);
+    color: var(--color-warning);
+  }
+
+  &.low {
+    background: var(--color-warning-background);
+    color: var(--color-success);
+  }
+
+  &.high,
+  &.due-soon {
+    background: var(--color-danger-background);
+    color: var(--color-danger);
+  }
 }
 .task-title {
   padding: 0;
@@ -178,15 +186,18 @@ $font-weight-bold: 700;
 .task-card:focus-within .card-actions {
   opacity: 1;
 }
-.card-actions select,
-.card-actions button {
-  border: 0;
-  background: transparent;
-  color: var(--color-text-task-action);
-  font: inherit;
-  font-size: $action-font-size;
-  cursor: pointer;
-}
-.card-actions button {
-  color: var(--color-text-task-delete);
+.card-actions {
+  select,
+  button {
+    border: 0;
+    background: transparent;
+    color: var(--color-text-task-action);
+    font: inherit;
+    font-size: $action-font-size;
+    cursor: pointer;
+  }
+
+  button {
+    color: var(--color-text-task-delete);
+  }
 }

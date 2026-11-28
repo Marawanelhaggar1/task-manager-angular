@@ -25,18 +25,20 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
-}
-.modal-heading .eyebrow {
-  margin: 0 0 7px;
-  color: var(--color-text-muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-}
-.modal-heading h2 {
-  margin: 0;
-  color: var(--color-text-heading);
-  font-size: 21px;
+
+  .eyebrow {
+    margin: 0 0 7px;
+    color: var(--color-text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: 21px;
+  }
 }
 .modal-close {
   border: 0;
@@ -45,9 +47,11 @@
   font-size: 26px;
   cursor: pointer;
 }
-.task-modal form {
-  display: grid;
-  gap: 12px;
+.task-modal {
+  form {
+    display: grid;
+    gap: 12px;
+  }
 }
 .form-field {
   display: grid;
@@ -55,26 +59,28 @@
   color: var(--color-text-secondary);
   font-size: 11px;
   font-weight: 600;
-}
-.form-field input,
-.form-field textarea,
-.form-field select {
-  width: 100%;
-  padding: 10px 11px;
-  border: 1px solid #dfe4ea;
-  border-radius: 6px;
-  outline: 0;
-  background: var(--color-surface);
-  color: var(--color-text-strong);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 400;
-}
-.form-field input:focus,
-.form-field textarea:focus,
-.form-field select:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px #1976d21a;
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid #dfe4ea;
+    border-radius: 6px;
+    outline: 0;
+    background: var(--color-surface);
+    color: var(--color-text-strong);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px #1976d21a;
+  }
 }
 .form-grid {
   display: grid;
@@ -125,10 +131,11 @@
   background: var(--color-primary);
   color: var(--color-surface);
   font-weight: 600;
-}
-.primary-button:disabled {
-  opacity: 0.65;
-  cursor: wait;
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
 }
 @media (max-width: 420px) {
   .form-grid {

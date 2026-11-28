@@ -39,15 +39,12 @@
   --color-border-task-card: #e0e0e0;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+* {
+  &,
+  &::before,
+  &::after {
+    box-sizing: border-box;
+  }
 }
 html,
 body {
