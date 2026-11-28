@@ -1,3 +1,17 @@
+$priority-font-size: 10.8px;
+$title-font-size: 13.5px;
+$title-line-height: 1.45;
+$description-font-size: 12.1px;
+$description-line-height: 1.5;
+$due-date-font-size: 11.4px;
+$tag-font-size: 12px;
+$assignee-font-size: 11.8px;
+$avatar-font-size: 8px;
+$action-font-size: 9px;
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
 :host {
   min-width: 0;
 }
@@ -15,7 +29,9 @@
     box-shadow 0.2s,
     transform 0.2s;
 }
-.task-card.high-card {
+.task-card.due-soon {
+  --color-shadow-task-card-hover: var(--color-shadow-task-card-due-soon-hover);
+
   border-color: var(--color-border-task-card);
   
   border-left: 4px solid var(--color-danger);
@@ -23,10 +39,14 @@
 }
 
 .task-card:hover {
-  box-shadow: 0 5px 16px #1f293710;
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 20px 0 var(--color-shadow-task-card-hover);
+}
+.task-card.due-soon:hover {
+  border-color: var(--color-danger);
 }
 .task-card.cdk-drag-preview {
-  box-shadow: 0 12px 28px #1f293322;
+  box-shadow: 0 12px 28px var(--color-shadow-task-card-drag);
 }
 .task-card-top,
 .task-card-footer {
@@ -47,21 +67,22 @@
 .priority-pill {
   padding: 4px 8px;
   border-radius: 3px;
-  font-size: 10.8px;
-  font-weight: 600;
+  font-size: $priority-font-size;
+  font-weight: $font-weight-semibold;
   text-transform: capitalize;
-}
-.priority-pill.high {
-  background: var(--color-danger-background);
-  color: var(--color-danger);
 }
 .priority-pill.medium {
   background: var(--color-warning-background);
-  color: #F57C00;
+  color: var(--color-warning);
 }
 .priority-pill.low {
   background: var(--color-warning-background);
   color: var(--color-success);
+}
+.priority-pill.high,
+.priority-pill.due-soon {
+  background: var(--color-danger-background);
+  color: var(--color-danger);
 }
 .task-title {
   padding: 0;
@@ -71,9 +92,9 @@
   color: var(--color-text-task-card);
   text-align: left;
   font: inherit;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.45;
+  font-size: $title-font-size;
+  font-weight: $font-weight-bold;
+  line-height: $title-line-height;
   cursor: pointer;
 }
 .task-description {
@@ -81,8 +102,8 @@
   overflow: hidden;
   margin: 4px 0 7px;
   color: var(--color-text-task-card-muted);
-  font-size: 12.1px;
-  line-height: 1.5;
+  font-size: $description-font-size;
+  line-height: $description-line-height;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -94,11 +115,15 @@
     margin-bottom: 7px;
     display: inline-flex;
     align-items: center;
-    font-weight: 400;
+    font-weight: $font-weight-regular;
     color: var(--color-text-task-card-muted);
-    font-size: 11.4px;
+    font-size: $due-date-font-size;
     gap: 4px;
     white-space: nowrap;
+
+    .due-date-warning {
+      color: var(--color-danger);
+    }
   }
   
   .tags{
@@ -110,9 +135,9 @@
   .task-tag {
 
     border-radius: 3px;
-    font-weight: 400;
+    font-weight: $font-weight-regular;
     color: var(--color-text-task-card-muted);
-    font-size: 12px;
+    font-size: $tag-font-size;
   }
 }
 .task-card-footer {
@@ -126,7 +151,7 @@
   justify-content: flex-start;
   gap: 6px;
   color: var(--color-text-task-card);
-  font-size:11.8px;
+  font-size: $assignee-font-size;
 }
 .avatar.small {
   display: grid;
@@ -137,12 +162,12 @@
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-surface);
-  font-size: 8px;
+  font-size: $avatar-font-size;
 }
 
 // .due-date.overdue {
-//   color: #d32f2f;
-//   font-weight: 700;
+//   color: var(--color-danger);
+//   font-weight: $font-weight-bold;
 // }
 .card-actions {
   display: flex;
@@ -159,11 +184,11 @@
 .card-actions button {
   border: 0;
   background: transparent;
-  color: #758194;
+  color: var(--color-text-task-action);
   font: inherit;
-  font-size: 9px;
+  font-size: $action-font-size;
   cursor: pointer;
 }
 .card-actions button {
-  color: #c45a55;
+  color: var(--color-text-task-delete);
 }

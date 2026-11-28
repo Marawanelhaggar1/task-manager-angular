@@ -8,6 +8,8 @@ import {
 import { DatePipe } from "@angular/common";
 import { Task, TaskStatus } from "../../../core/models";
 
+const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000;
+
 @Component({
   selector: "app-task-card",
   standalone: true,
@@ -26,11 +28,17 @@ export class TaskCardComponent {
         .map((part) => part[0])
         .join(""),
   );
-  readonly overdue = computed(
-    () =>
-      this.task().status !== "done" &&
-      new Date(`${this.task().dueDate}T23:59:59`) < new Date(),
-  );
+  private readonly timeUntilDue = computed(() => {
+    const { status, dueDate } = this.task();
+    if (status === "done") return Number.NaN;
+
+    return new Date(`${dueDate}T23:59:59`).getTime() - Date.now();
+  });
+  readonly overdue = computed(() => this.timeUntilDue() < 0);
+  readonly dueSoon = computed(() => {
+    const remaining = this.timeUntilDue();
+    return remaining >= 0 && remaining < TWO_DAYS_MS;
+  });
   readonly edit = output<Task>();
   readonly delete = output<Task>();
   readonly statusChange = output<{ task: Task; status: TaskStatus }>();

@@ -21,11 +21,22 @@
   --color-text-faint: #a1a9b4;
   --color-text-navigation-muted: #7c8796;
   --color-text-analytics-secondary: #697586;
+  --color-text-task-card: #212121;
+  --color-text-task-card-muted: #757575;
+  --color-text-task-action: #758194;
+  --color-text-task-delete: #c45a55;
   --color-status-in-progress: #ff9800;
   --color-status-done: #43a047;
   --color-success: #388e3c;
   --color-danger: #d32f2f;
+  --color-danger-background: #ffebee;
+  --color-warning: #f57c00;
+  --color-warning-background: #fff3e0;
   --color-shadow-subtle: #1f293706;
+  --color-shadow-task-card-hover: #1976d240;
+  --color-shadow-task-card-due-soon-hover: #d32f2f4d;
+  --color-shadow-task-card-drag: #1f293322;
+  --color-border-task-card: #e0e0e0;
 }
 
 *,

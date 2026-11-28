@@ -40,6 +40,36 @@ describe("TaskCardComponent", () => {
     expect(text).toContain("Release");
   });
 
+  it("shows the red card, red pill, and warning icon only for upcoming unfinished tasks within 48 hours", () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(
+      new Date("2026-12-14T23:59:59").getTime(),
+    );
+    const element = fixture.nativeElement as HTMLElement;
+
+    try {
+      for (const [dueDate, status, dueSoon] of [
+        ["2026-12-15", "todo", true],
+        ["2026-12-16", "todo", false],
+        ["2026-12-13", "todo", false],
+        ["2026-12-15", "done", false],
+      ] as const) {
+        fixture.componentRef.setInput("task", { ...task, dueDate, status });
+        fixture.detectChanges();
+        expect(
+          element.querySelector(".task-card")?.classList.contains("due-soon"),
+        ).toBe(dueSoon);
+        expect(
+          element.querySelector(".priority-pill")?.classList.contains("due-soon"),
+        ).toBe(dueSoon);
+        expect(Boolean(element.querySelector(".due-date-warning"))).toBe(
+          dueSoon,
+        );
+      }
+    } finally {
+      now.mockRestore();
+    }
+  });
+
   it("emits the task when edit is requested", () => {
     const editSpy = vi.fn();
     fixture.componentInstance.edit.subscribe(editSpy);

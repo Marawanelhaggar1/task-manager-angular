@@ -17,11 +17,11 @@ export class DashboardSidenavComponent {
   readonly viewChange = output<string>();
   readonly createTask = output<void>();
   readonly items = [
-    { label: "Dashboard", icon: "▦" },
-    { label: "Tasks", icon: "☑" },
-    { label: "Calendar", icon: "▣" },
-    { label: "Analytics", icon: "⌁" },
-    { label: "Team", icon: "♙" },
-    { label: "Settings", icon: "⚙" },
+    { label: "Dashboard", icon: "📊" },
+    { label: "Tasks", icon: "✅" },
+    { label: "Calendar", icon: "📅" },
+    { label: "Analytics", icon: "📈" },
+    { label: "Team", icon: "👥" },
+    { label: "Settings", icon: "⚙️" },
   ];
 }

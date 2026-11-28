@@ -4,8 +4,7 @@
       <div class="stat-top">
         <span
           class="stat-icon"
-          [style.color]="stat.color"
-          [style.background]="stat.color + '14'"
+        
           >{{ stat.icon }}</span
         ><span>{{ stat.title }}</span>
       </div>
@@ -15,7 +14,7 @@
         [class.negative]="stat.changeType === 'negative'"
         [class.neutral]="stat.changeType === 'neutral'"
       >
-        <strong>{{ stat.change }}</strong> {{ stat.changeLabel }}
+        {{ stat.change }} {{ stat.changeLabel }} 
       </div>
     </article>
   }

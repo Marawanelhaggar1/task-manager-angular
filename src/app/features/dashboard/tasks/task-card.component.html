@@ -1,10 +1,14 @@
 <article
   class="task-card"
-  [class.high-card]="task().priority === 'high'"
+  [class.due-soon]="dueSoon()"
   [class.medium-card]="task().priority === 'medium'"
 >
   <div class="task-card-top">
-    <span class="priority-pill" [class]="task().priority">
+    <span
+      class="priority-pill"
+      [class]="task().priority"
+      [class.due-soon]="dueSoon()"
+    >
       {{ task().priority }}
     </span>
     <button
@@ -21,12 +25,18 @@
   <p class="task-description">{{ task().description }}</p>
   <div class="task-meta">
     <span class="due-date" [class.overdue]="overdue()">
-      ◷
+      @if (dueSoon()) {
+        <span class="due-date-warning" role="img" aria-label="Due soon">⚠</span>
+      } @else {
+        <span aria-hidden="true">📅</span>
+      }
       {{ overdue() ? "Overdue" : "Due" }} {{ task().dueDate | date: "MMM d" }}
     </span>
-    @for (tag of task().tags; track tag) {
-      <span class="task-tag">{{ tag }}</span>
-    }
+    <div class="tags">
+      @for (tag of task().tags; track tag) {
+        <span class="task-tag">{{ tag }}</span>
+      }
+    </div>
   </div>
   <div class="task-card-footer">
     <div class="assignee">
