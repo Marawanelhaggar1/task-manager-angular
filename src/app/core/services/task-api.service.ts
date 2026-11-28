@@ -1,7 +1,7 @@
 import { Injectable, signal } from "@angular/core";
 import { HttpClient, httpResource } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
-import { invalidateTaskCache } from "./cache.interceptor";
+import { invalidateTaskCache } from "../interceptors/cache.interceptor";
 import {
   Assignee,
   Statistic,
@@ -9,7 +9,7 @@ import {
   Task,
   TasksResponse,
   TaskStatus,
-} from "./models";
+} from "../models/models";
 
 const EMPTY_TASKS: TasksResponse = {
   tasks: [],

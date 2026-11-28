@@ -4,7 +4,7 @@ import { provideHttpClient, withInterceptors } from "@angular/common/http";
 import { provideAnimations } from "@angular/platform-browser/animations";
 import { AppComponent } from "./app/app.component";
 import { routes } from "./app/app.routes";
-import { cacheInterceptor } from "./app/core/cache.interceptor";
+import { cacheInterceptor } from "./app/core/interceptors/cache.interceptor";
 
 bootstrapApplication(AppComponent, {
   providers: [

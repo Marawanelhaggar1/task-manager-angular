@@ -4,7 +4,11 @@ import {
   input,
   output,
 } from "@angular/core";
-import { Assignee, TaskPriority, TaskStatus } from "../../../../core/models";
+import {
+  Assignee,
+  TaskPriority,
+  TaskStatus,
+} from "../../../../core/models/models";
 
 type PriorityFilter = TaskPriority | "all";
 type StatusFilter = TaskStatus | "all";

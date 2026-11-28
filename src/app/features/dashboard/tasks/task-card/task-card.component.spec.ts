@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { vi } from "vitest";
-import { Task } from "../../../../core/models";
+import { Task } from "../../../../core/models/models";
 import { TaskCardComponent } from "./task-card.component";
 
 describe("TaskCardComponent", () => {

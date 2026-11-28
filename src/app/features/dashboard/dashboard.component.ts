@@ -11,8 +11,13 @@ import {
   moveItemInArray,
   transferArrayItem,
 } from "@angular/cdk/drag-drop";
-import { TaskApiService } from "../../core/task-api.service";
-import { Assignee, Task, TaskPriority, TaskStatus } from "../../core/models";
+import { TaskApiService } from "../../core/services/task-api.service";
+import {
+  Assignee,
+  Task,
+  TaskPriority,
+  TaskStatus,
+} from "../../core/models/models";
 import { DashboardHeaderComponent } from "./header/dashboard-header.component";
 import { DashboardSidenavComponent } from "./sidenav/dashboard-sidenav.component";
 import { DashboardStatsComponent } from "./stats/dashboard-stats.component";

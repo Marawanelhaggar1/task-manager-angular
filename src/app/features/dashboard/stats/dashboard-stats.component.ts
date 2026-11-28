@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from "@angular/core";
-import { Statistic } from "../../../core/models";
+import { Statistic } from "../../../core/models/models";
 
 @Component({
   selector: "app-dashboard-stats",

@@ -8,7 +8,7 @@ import { FormBuilder } from "@angular/forms";
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { CdkDragDrop } from "@angular/cdk/drag-drop";
 import { vi } from "vitest";
-import { Assignee, Task } from "../../core/models";
+import { Assignee, Task } from "../../core/models/models";
 import { TaskApiService } from "../../core/task-api.service";
 import { DashboardComponent } from "./dashboard.component";
 

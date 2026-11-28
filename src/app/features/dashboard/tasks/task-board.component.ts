@@ -5,7 +5,12 @@ import {
   output,
 } from "@angular/core";
 import { CdkDragDrop, DragDropModule } from "@angular/cdk/drag-drop";
-import { Assignee, Task, TaskPriority, TaskStatus } from "../../../core/models";
+import {
+  Assignee,
+  Task,
+  TaskPriority,
+  TaskStatus,
+} from "../../../core/models/models";
 import { TaskCardComponent } from "./task-card/task-card.component";
 import { TaskFiltersComponent } from "./task-filters/task-filters.component";
 
